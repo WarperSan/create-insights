@@ -1,7 +1,6 @@
 package dev.warpersan.create_insights.tooltips.builders;
 
 import com.simibubi.create.foundation.item.TooltipHelper;
-import com.simibubi.create.foundation.utility.CreateLang;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.MutableComponent;
 
@@ -59,8 +58,6 @@ public class ProgressBarBuilder
 	 */
 	private static MutableComponent getProgressBar(int length, double percentage, int precision)
 	{
-		var builder = new InsightsBuilder();
-
 		var bar = TooltipHelper.makeProgressBar(
 				length,
 				(int) (length * percentage)
@@ -68,22 +65,26 @@ public class ProgressBarBuilder
 
 		var format = "%3." + precision + "f%%";
 
-		builder.add(CreateLang.text(bar));
-		builder.space();
-		builder.text(String.format(format, percentage * 100));
+		var component = new TextBuilder()
+				.text(bar)
+				.space()
+				.text(format, percentage * 100)
+				.component();
+
+		ChatFormatting color;
 
 		if (percentage <= 0.25)
-			builder.style(ChatFormatting.DARK_RED);
+			color = ChatFormatting.DARK_RED;
 		else if (percentage <= 0.50)
-			builder.style(ChatFormatting.RED);
+			color = ChatFormatting.RED;
 		else if (percentage <= 0.75)
-			builder.style(ChatFormatting.GOLD);
+			color = ChatFormatting.GOLD;
 		else if (percentage < 1)
-			builder.style(ChatFormatting.GREEN);
+			color = ChatFormatting.GREEN;
 		else
-			builder.style(ChatFormatting.DARK_GREEN);
+			color = ChatFormatting.DARK_GREEN;
 
-		return builder.component();
+		return component.withStyle(color);
 	}
 
 	/**

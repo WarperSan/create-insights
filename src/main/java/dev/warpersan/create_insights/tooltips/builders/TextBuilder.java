@@ -86,6 +86,18 @@ public class TextBuilder
 	}
 
 	/**
+	 * Appends a formatted text componentn
+	 */
+	@SuppressWarnings("UnusedReturnValue")
+	public TextBuilder text(String format, Object... args)
+	{
+		var string = String.format(format, args);
+
+		builder.text(string);
+		return this;
+	}
+
+	/**
 	 * Appends a unit type component
 	 */
 	@SuppressWarnings("UnusedReturnValue")
