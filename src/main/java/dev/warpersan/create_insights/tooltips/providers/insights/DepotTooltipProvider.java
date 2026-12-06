@@ -43,11 +43,7 @@ public class DepotTooltipProvider extends InsightsTooltipProvider
 
 		for (var component : itemListBuilder.components())
 		{
-			var builder = new InsightsBuilder();
-
-			builder.add(component);
-
-			builder.indentInto(tooltip);
+			InsightsBuilder.indentInto(tooltip, component);
 		}
 	}
 }

@@ -86,13 +86,23 @@ public class InsightsBuilder extends LangBuilder
 	}
 
 	/**
-	 * Adds an indent to the builder
+	 * Indents the builder into the tooltip
 	 */
 	public void indentInto(List<? super MutableComponent> tooltip)
 	{
+		var component = this.component();
+
+		indentInto(tooltip, component);
+	}
+
+	/**
+	 * Idents the component into the tooltip
+	 */
+	public static void indentInto(List<? super MutableComponent> tooltip, Component component)
+	{
 		var builder = new InsightsBuilder();
 
-		builder.space().add(this);
+		builder.space().add(component);
 
 		tooltip.add(builder.component());
 	}

@@ -4,9 +4,8 @@ import com.simibubi.create.content.kinetics.deployer.DeployerBlockEntity;
 import dev.warpersan.create_insights.api.TooltipContext;
 import dev.warpersan.create_insights.helpers.ReflectionHelper;
 import dev.warpersan.create_insights.tooltips.builders.HeaderBuilder;
-import dev.warpersan.create_insights.tooltips.builders.InsightsBuilder;
+import dev.warpersan.create_insights.tooltips.builders.TextBuilder;
 import dev.warpersan.create_insights.tooltips.providers.InsightsTooltipProvider;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
@@ -58,16 +57,18 @@ public class DeployerTooltipProvider extends InsightsTooltipProvider
 
 		tooltip.add(header);
 
-		var builder = new InsightsBuilder();
+		var text = new TextBuilder()
+				.indent()
+				.translate("tooltip.usage.durability")
+				.space()
+				.number(remainingDurability)
+				.space()
+				.divider()
+				.space()
+				.text(maxDamage)
+				.muted()
+				.component();
 
-		builder.translate("tooltip.usage.durability");
-		builder.space();
-		builder.number(ChatFormatting.DARK_AQUA, remainingDurability);
-		builder.space();
-		builder.divider();
-		builder.space();
-		builder.text(maxDamage.toString());
-		builder.style(ChatFormatting.DARK_GRAY);
-		builder.indentInto(tooltip);
+		tooltip.add(text);
 	}
 }

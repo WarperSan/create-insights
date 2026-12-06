@@ -4,6 +4,7 @@ import com.simibubi.create.content.fluids.pump.PumpBlockEntity;
 import dev.warpersan.create_insights.api.TooltipContext;
 import dev.warpersan.create_insights.tooltips.builders.HeaderBuilder;
 import dev.warpersan.create_insights.tooltips.builders.InsightsBuilder;
+import dev.warpersan.create_insights.tooltips.builders.TextBuilder;
 import dev.warpersan.create_insights.tooltips.builders.UnitBuilder;
 import dev.warpersan.create_insights.tooltips.providers.InsightsTooltipProvider;
 import net.minecraft.ChatFormatting;
@@ -30,9 +31,7 @@ public class PumpTooltipProvider extends InsightsTooltipProvider
 
 		var maximumRate = new UnitBuilder()
 				.ofUnit(UnitBuilder.UnitType.MILLIBUCKETS)
-				.forValue(rate)
-				.component()
-				.withStyle(ChatFormatting.DARK_AQUA);
+				.forValue(rate);
 
 		var header = new HeaderBuilder()
 				.ofType(HeaderBuilder.HeaderType.USAGE)
@@ -40,11 +39,24 @@ public class PumpTooltipProvider extends InsightsTooltipProvider
 
 		tooltip.add(header);
 
+		var text = new TextBuilder()
+				.indent()
+				.translate("tooltip.usage.pump")
+				.space()
+				.unit(maximumRate)
+				.space()
+				.divider()
+				.space()
+				.unit(UnitBuilder.UnitType.SECONDS)
+				.component();
+		
+		tooltip.add(text);
+
 		var builder = new InsightsBuilder();
 
 		builder.translate("tooltip.usage.pump");
 		builder.space();
-		builder.add(maximumRate);
+		builder.add(maximumRate.component());
 		builder.space();
 		builder.divider();
 		builder.space();
