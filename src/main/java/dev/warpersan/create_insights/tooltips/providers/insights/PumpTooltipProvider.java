@@ -43,7 +43,7 @@ public class PumpTooltipProvider extends InsightsTooltipProvider
 				.indent()
 				.translate("tooltip.usage.pump")
 				.space()
-				.unit(maximumRate)
+				.number(maximumRate)
 				.space()
 				.divider()
 				.space()

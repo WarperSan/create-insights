@@ -51,6 +51,19 @@ public class TextBuilder
 	}
 
 	/**
+	 * Appends a unit component as a number
+	 */
+	@SuppressWarnings("UnusedReturnValue")
+	public TextBuilder number(UnitBuilder unit)
+	{
+		var component = unit.component();
+		component.withStyle(ChatFormatting.DARK_AQUA);
+
+		builder.add(component);
+		return this;
+	}
+
+	/**
 	 * Appends a divider for fraction-based numbering
 	 */
 	@SuppressWarnings("UnusedReturnValue")
@@ -69,19 +82,6 @@ public class TextBuilder
 		var string = value.toString();
 
 		builder.text(string);
-		return this;
-	}
-
-	/**
-	 * Appends a unit component
-	 */
-	@SuppressWarnings("UnusedReturnValue")
-	public TextBuilder unit(UnitBuilder unit)
-	{
-		var component = unit.component();
-		component.withStyle(ChatFormatting.DARK_AQUA);
-
-		builder.add(component);
 		return this;
 	}
 
