@@ -61,7 +61,7 @@ public class ProgressBarBuilder
 		var bar = TooltipHelper.makeProgressBar(
 				length,
 				(int) (length * percentage)
-		);
+		).trim();
 
 		var format = "%3." + precision + "f%%";
 
