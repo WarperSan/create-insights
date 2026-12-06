@@ -84,14 +84,10 @@ public class UnitBuilder
 	 */
 	private static MutableComponent getUnitComponent(UnitType type, double value)
 	{
-		var unitComponent = getUnitComponent(type);
-
-		var builder = new InsightsBuilder();
-
-		builder.number(value);
-		builder.add(unitComponent);
-
-		return builder.component();
+		return new TextBuilder()
+				.number(value)
+				.unit(type)
+				.component();
 	}
 
 	/**
