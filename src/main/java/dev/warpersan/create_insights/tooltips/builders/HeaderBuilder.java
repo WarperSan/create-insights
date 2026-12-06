@@ -1,6 +1,5 @@
 package dev.warpersan.create_insights.tooltips.builders;
 
-import net.createmod.catnip.lang.LangBuilder;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.MutableComponent;
 
@@ -44,21 +43,22 @@ public class HeaderBuilder
 	 */
 	private static MutableComponent getHeaderComponent(HeaderType type)
 	{
-		LangBuilder builder;
+		String langKey;
 
 		switch (type)
 		{
-			case PROGRESS -> builder = new InsightsBuilder().translate("tooltip.progress");
-			case HEATING -> builder = new InsightsBuilder().translate("tooltip.heating");
-			case TIMING -> builder = new InsightsBuilder().translate("tooltip.timing");
-			case CONTENT -> builder = new InsightsBuilder().translate("tooltip.content");
-			case USAGE -> builder = new InsightsBuilder().translate("tooltip.usage");
+			case PROGRESS -> langKey = "tooltip.progress";
+			case HEATING -> langKey = "tooltip.heating";
+			case TIMING -> langKey = "tooltip.timing";
+			case CONTENT -> langKey = "tooltip.content";
+			case USAGE -> langKey = "tooltip.usage";
 			default -> throw new IllegalStateException("Unexpected value: " + type);
 		}
 
-		builder.style(ChatFormatting.GRAY);
-
-		return builder.component();
+		return new TextBuilder()
+				.translate(langKey)
+				.component()
+				.withStyle(ChatFormatting.GRAY);
 	}
 
 	/**

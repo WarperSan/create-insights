@@ -2,7 +2,6 @@ package dev.warpersan.create_insights.tooltips.builders;
 
 import dev.warpersan.create_insights.CreateInsights;
 import net.createmod.catnip.lang.LangBuilder;
-import net.createmod.catnip.lang.LangNumberFormat;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -31,19 +30,6 @@ public class InsightsBuilder extends LangBuilder
 	}
 
 	/**
-	 * Appends a localized component
-	 * @apiNote Key must be the full translation key
-	 */
-	@SuppressWarnings("UnusedReturnValue")
-	public InsightsBuilder translatable(String translationKey, Object... args)
-	{
-		var component = Component.translatable(translationKey, args);
-
-		this.add(component);
-		return this;
-	}
-
-	/**
 	 * Appends a localized colored component
 	 * @apiNote Key must be the full translation key
 	 */
@@ -54,34 +40,6 @@ public class InsightsBuilder extends LangBuilder
 		component.withStyle(format);
 
 		this.add(component);
-		return this;
-	}
-
-	/**
-	 * Adds a divider for fraction-based numbering
-	 */
-	@SuppressWarnings("UnusedReturnValue")
-	public InsightsBuilder divider()
-	{
-		text("/");
-		return this;
-	}
-
-	/**
-	 * Appends a number component
-	 */
-	public InsightsBuilder number(double value)
-	{
-		text(LangNumberFormat.format(value));
-		return this;
-	}
-
-	/**
-	 * Appends a colored number component
-	 */
-	public InsightsBuilder number(ChatFormatting format, double value)
-	{
-		text(format, LangNumberFormat.format(value));
 		return this;
 	}
 
