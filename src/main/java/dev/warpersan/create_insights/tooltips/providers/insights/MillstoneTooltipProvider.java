@@ -7,8 +7,8 @@ import dev.warpersan.create_insights.CreateInsights;
 import dev.warpersan.create_insights.api.TooltipContext;
 import dev.warpersan.create_insights.helpers.RecipeHelper;
 import dev.warpersan.create_insights.tooltips.builders.HeaderBuilder;
-import dev.warpersan.create_insights.tooltips.builders.InsightsBuilder;
 import dev.warpersan.create_insights.tooltips.builders.ProgressBarBuilder;
+import dev.warpersan.create_insights.tooltips.builders.SectionBuilder;
 import dev.warpersan.create_insights.tooltips.providers.InsightsTooltipProvider;
 import net.minecraft.network.chat.Component;
 
@@ -57,12 +57,10 @@ public class MillstoneTooltipProvider extends InsightsTooltipProvider
 				.forPercentage(percent)
 				.component();
 
-		var header = new HeaderBuilder()
+		new SectionBuilder()
 				.ofType(HeaderBuilder.HeaderType.PROGRESS)
-				.component();
-
-		tooltip.add(header);
-		InsightsBuilder.indentInto(tooltip, progressBar);
+				.line(progressBar)
+				.addTo(tooltip);
 	}
 
 	@Nullable

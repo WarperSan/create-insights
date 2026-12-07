@@ -8,6 +8,7 @@ import dev.warpersan.create_insights.api.TooltipContext;
 import dev.warpersan.create_insights.helpers.StructureHelper;
 import dev.warpersan.create_insights.tooltips.builders.HeaderBuilder;
 import dev.warpersan.create_insights.tooltips.builders.ProgressBarBuilder;
+import dev.warpersan.create_insights.tooltips.builders.SectionBuilder;
 import dev.warpersan.create_insights.tooltips.providers.InsightsTooltipProvider;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -60,17 +61,16 @@ public class CrushingWheelTooltipProvider extends InsightsTooltipProvider
 
 		var percent = Math.clamp((double) current / total, 0.0, 1.0);
 
-		var barBuilder = new ProgressBarBuilder()
+		var progressBar = new ProgressBarBuilder()
 				.ofLength(8)
 				.withPrecision(0)
-				.forPercentage(percent);
-
-		var header = new HeaderBuilder()
-				.ofType(HeaderBuilder.HeaderType.PROGRESS)
+				.forPercentage(percent)
 				.component();
 
-		tooltip.add(header);
-		tooltip.add(barBuilder.component());
+		new SectionBuilder()
+				.ofType(HeaderBuilder.HeaderType.PROGRESS)
+				.line(progressBar)
+				.addTo(tooltip);
 	}
 
 	@Nullable
