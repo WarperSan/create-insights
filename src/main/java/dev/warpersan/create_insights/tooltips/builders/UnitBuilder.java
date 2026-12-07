@@ -85,7 +85,7 @@ public class UnitBuilder
 	private static MutableComponent getUnitComponent(UnitType type, double value)
 	{
 		return new TextBuilder()
-				.number(value)
+				.value(value)
 				.unit(type)
 				.component();
 	}

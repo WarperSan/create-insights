@@ -15,11 +15,18 @@ public class HeaderBuilder
 	 */
 	public enum HeaderType
 	{
-		PROGRESS,
-		HEATING,
-		TIMING,
-		CONTENT,
-		USAGE,
+		PROGRESS("tooltip.progress"),
+		HEATING("tooltip.heating"),
+		TIMING("tooltip.timing"),
+		CONTENT("tooltip.content"),
+		USAGE("tooltip.usage");
+
+		private final String langKey;
+
+		HeaderType(String langKey)
+		{
+			this.langKey = langKey;
+		}
 	}
 
 	private @Nullable HeaderType type;
@@ -39,29 +46,6 @@ public class HeaderBuilder
 	}
 
 	/**
-	 * Gets the display header of the given type 
-	 */
-	private static MutableComponent getHeaderComponent(HeaderType type)
-	{
-		String langKey;
-
-		switch (type)
-		{
-			case PROGRESS -> langKey = "tooltip.progress";
-			case HEATING -> langKey = "tooltip.heating";
-			case TIMING -> langKey = "tooltip.timing";
-			case CONTENT -> langKey = "tooltip.content";
-			case USAGE -> langKey = "tooltip.usage";
-			default -> throw new IllegalStateException("Unexpected value: " + type);
-		}
-
-		return new TextBuilder()
-				.translate(langKey)
-				.component()
-				.withStyle(ChatFormatting.GRAY);
-	}
-
-	/**
 	 * Creates a component with the gathered information
 	 */
 	public MutableComponent component()
@@ -69,6 +53,9 @@ public class HeaderBuilder
 		if (this.type == null)
 			throw new IllegalStateException("No header type was specified to builder");
 
-		return getHeaderComponent(this.type);
+		return new TextBuilder()
+				.translate(this.type.langKey)
+				.component()
+				.withStyle(ChatFormatting.GRAY);
 	}
 }

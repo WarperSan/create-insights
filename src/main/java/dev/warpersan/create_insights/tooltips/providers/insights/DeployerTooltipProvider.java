@@ -61,7 +61,7 @@ public class DeployerTooltipProvider extends InsightsTooltipProvider
 				.indent()
 				.translate("tooltip.usage.durability")
 				.space()
-				.number(remainingDurability)
+				.value(remainingDurability)
 				.space()
 				.divider()
 				.space()

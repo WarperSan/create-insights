@@ -3,7 +3,7 @@ package dev.warpersan.create_insights.tooltips.providers.insights;
 import com.simibubi.create.content.kinetics.fan.EncasedFanBlockEntity;
 import dev.warpersan.create_insights.api.TooltipContext;
 import dev.warpersan.create_insights.tooltips.builders.HeaderBuilder;
-import dev.warpersan.create_insights.tooltips.builders.InsightsBuilder;
+import dev.warpersan.create_insights.tooltips.builders.TextBuilder;
 import dev.warpersan.create_insights.tooltips.providers.InsightsTooltipProvider;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -31,16 +31,16 @@ public class EncasedFanTooltipProvider extends InsightsTooltipProvider
 
 		tooltip.add(header);
 
-		var builder = new InsightsBuilder();
+		var text = new TextBuilder()
+				.indent()
+				.translate("tooltip.usage.push")
+				.space()
+				.value(maxDistance)
+				.space()
+				.translate("tooltip.usage.push.unit")
+				.component()
+				.withStyle(ChatFormatting.DARK_GRAY);
 
-		builder.translate("tooltip.usage.push")
-				.style(ChatFormatting.DARK_GRAY);
-
-		builder.space();
-		builder.text(ChatFormatting.DARK_AQUA, String.format("%.2f", maxDistance));
-		builder.space();
-		builder.translate("tooltip.usage.push.unit");
-
-		builder.indentInto(tooltip);
+		tooltip.add(text);
 	}
 }

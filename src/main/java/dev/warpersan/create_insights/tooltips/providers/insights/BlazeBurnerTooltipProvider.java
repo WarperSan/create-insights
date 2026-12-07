@@ -6,6 +6,7 @@ import dev.warpersan.create_insights.api.TooltipContext;
 import dev.warpersan.create_insights.network.ClientDataCache;
 import dev.warpersan.create_insights.tooltips.builders.HeaderBuilder;
 import dev.warpersan.create_insights.tooltips.builders.InsightsBuilder;
+import dev.warpersan.create_insights.tooltips.builders.TextBuilder;
 import dev.warpersan.create_insights.tooltips.builders.TimeBuilder;
 import dev.warpersan.create_insights.tooltips.providers.InsightsTooltipProvider;
 import net.minecraft.ChatFormatting;
@@ -108,10 +109,10 @@ public class BlazeBurnerTooltipProvider extends InsightsTooltipProvider
 			}
 		}
 
-		return new InsightsBuilder()
+		return new TextBuilder()
 				.translate(langKey)
-				.style(textColor)
-				.component();
+				.component()
+				.withStyle(textColor);
 	}
 
 	/**

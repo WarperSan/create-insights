@@ -12,7 +12,25 @@ import org.jetbrains.annotations.NotNull;
  */
 public class TextBuilder
 {
-	private LangBuilder builder;
+	/**
+	 * Enum used to define the role of a segment of text
+	 */
+	public enum TextRole
+	{
+		LABEL(ChatFormatting.DARK_GRAY),
+		VALUE(ChatFormatting.DARK_AQUA),
+		ACCENT(ChatFormatting.GOLD),
+		MUTED(ChatFormatting.DARK_GRAY);
+
+		private final ChatFormatting format;
+
+		TextRole(ChatFormatting format)
+		{
+			this.format = format;
+		}
+	}
+
+	private final LangBuilder builder;
 
 	public TextBuilder()
 	{
@@ -40,27 +58,26 @@ public class TextBuilder
 	}
 
 	/**
-	 * Appends a colored number component
+	 * Appends a number component as a value
 	 */
 	@SuppressWarnings("UnusedReturnValue")
-	public TextBuilder number(@NotNull Number value)
+	public TextBuilder value(@NotNull Number value)
 	{
-		var format = LangNumberFormat.format(value.doubleValue());
-		builder.text(ChatFormatting.DARK_AQUA, format);
-		return this;
+		var content = LangNumberFormat.format(value.doubleValue());
+		var component = Component.literal(content);
+
+		return append(TextRole.VALUE, component);
 	}
 
 	/**
-	 * Appends a unit component as a number
+	 * Appends a unit component as a value
 	 */
 	@SuppressWarnings("UnusedReturnValue")
-	public TextBuilder number(UnitBuilder unit)
+	public TextBuilder value(UnitBuilder unit)
 	{
 		var component = unit.component();
-		component.withStyle(ChatFormatting.DARK_AQUA);
 
-		builder.add(component);
-		return this;
+		return append(TextRole.VALUE, component);
 	}
 
 	/**
@@ -130,6 +147,14 @@ public class TextBuilder
 	}
 
 	/**
+	 * Appends a localized label
+	 */
+	public TextBuilder label(@NotNull String langKey, Object @NotNull ... args)
+	{
+		return append(TextRole.LABEL, translated(langKey, args));
+	}
+
+	/**
 	 * Appends an indentation
 	 */
 	@SuppressWarnings("UnusedReturnValue")
@@ -140,10 +165,52 @@ public class TextBuilder
 	}
 
 	/**
+	 * Appends the unit of a rate
+	 */
+	public TextBuilder per(@NotNull UnitBuilder.UnitType unit)
+	{
+		var unitComponent = UnitBuilder.getUnitComponent(unit);
+
+		return space()
+				.divider()
+				.space()
+				.append(TextRole.MUTED, unitComponent);
+	}
+
+	/**
 	 * Gets the component built
 	 */
 	public MutableComponent component()
 	{
+		return builder.component();
+	}
+
+	/**
+	 * Appends the given component with the given role
+	 */
+	private TextBuilder append(TextRole role, Component component)
+	{
+		var newComponent = Component.empty()
+				.append(component)
+				.withStyle(role.format);
+
+		return append(newComponent);
+	}
+
+	/**
+	 * Appends the given component
+	 */
+	private TextBuilder append(Component component)
+	{
+		builder.add(component);
+		return this;
+	}
+
+	private static MutableComponent translated(String langKey, Object[] args)
+	{
+		var builder = new InsightsBuilder()
+				.translate(langKey, args);
+
 		return builder.component();
 	}
 }
