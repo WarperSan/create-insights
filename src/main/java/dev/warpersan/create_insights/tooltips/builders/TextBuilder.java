@@ -161,7 +161,8 @@ public class TextBuilder
 	 */
 	public TextBuilder outOf(@NotNull Number max)
 	{
-		var component = Component.literal(format(max));
+		var content = LangNumberFormat.format(max.doubleValue());
+		var component = Component.literal(content);
 
 		return space()
 				.divider()
@@ -187,10 +188,5 @@ public class TextBuilder
 				.withStyle(format);
 
 		return append(newComponent);
-	}
-
-	private static String format(@NotNull Number number)
-	{
-		return LangNumberFormat.format(number.doubleValue());
 	}
 }
