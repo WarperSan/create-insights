@@ -1,12 +1,13 @@
 package dev.warpersan.create_insights.tooltips.builders;
 
-import dev.warpersan.create_insights.CreateInsights;
 import net.createmod.catnip.lang.LangBuilder;
 import net.createmod.catnip.lang.LangNumberFormat;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import org.jetbrains.annotations.NotNull;
+
+import java.util.function.Supplier;
 
 /**
  * Builder used to convert text into a readable format
@@ -28,13 +29,15 @@ public class TextBuilder
 		{
 			this.format = format;
 		}
-		}
+	}
 
+	private final Supplier<LangBuilder> builderSupplier;
 	private final LangBuilder builder;
 
-	public TextBuilder()
+	public TextBuilder(Supplier<LangBuilder> builderSupplier)
 	{
-		builder = new LangBuilder(CreateInsights.MOD_ID);
+		this.builderSupplier = builderSupplier;
+		builder = builderSupplier.get();
 	}
 
 	/**
@@ -139,7 +142,7 @@ public class TextBuilder
 	 * Appends a component
 	 */
 	@SuppressWarnings("UnusedReturnValue")
-	public TextBuilder add(@NotNull Component component)
+	public TextBuilder append(@NotNull Component component)
 	{
 		builder.add(component);
 		return this;
@@ -150,7 +153,11 @@ public class TextBuilder
 	 */
 	public TextBuilder label(@NotNull String langKey, Object @NotNull ... args)
 	{
-		return append(TextRole.LABEL, translated(langKey, args));
+		var component = builderSupplier.get()
+				.translate(langKey, args)
+				.component();
+
+		return append(TextRole.LABEL, component);
 	}
 
 	/**
@@ -197,23 +204,6 @@ public class TextBuilder
 				.withStyle(role.format);
 
 		return append(newComponent);
-	}
-
-	/**
-	 * Appends the given component
-	 */
-	private TextBuilder append(Component component)
-	{
-		builder.add(component);
-		return this;
-	}
-
-	private static MutableComponent translated(String langKey, Object[] args)
-	{
-		var builder = new InsightsBuilder()
-				.translate(langKey, args);
-
-		return builder.component();
 	}
 
 	private static String format(@NotNull Number number)

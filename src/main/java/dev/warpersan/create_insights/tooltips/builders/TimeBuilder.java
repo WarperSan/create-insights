@@ -1,5 +1,6 @@
 package dev.warpersan.create_insights.tooltips.builders;
 
+import dev.warpersan.create_insights.CreateInsights;
 import net.minecraft.SharedConstants;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -118,13 +119,13 @@ public class TimeBuilder
 			components.add(builder.component());
 		}
 
-		var builder = new TextBuilder();
+		var builder = CreateInsights.TEXT_BUILDER.get();
 
 		for (int i = 0; i < components.size(); i++)
 		{
 			var component = components.get(i);
 
-			builder.add(component);
+			builder.append(component);
 
 			if (i != components.size() - 1)
 				builder.space();

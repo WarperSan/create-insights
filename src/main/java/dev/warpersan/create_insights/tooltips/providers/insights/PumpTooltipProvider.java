@@ -1,10 +1,10 @@
 package dev.warpersan.create_insights.tooltips.providers.insights;
 
 import com.simibubi.create.content.fluids.pump.PumpBlockEntity;
+import dev.warpersan.create_insights.CreateInsights;
 import dev.warpersan.create_insights.api.TooltipContext;
 import dev.warpersan.create_insights.tooltips.builders.HeaderBuilder;
 import dev.warpersan.create_insights.tooltips.builders.SectionBuilder;
-import dev.warpersan.create_insights.tooltips.builders.TextBuilder;
 import dev.warpersan.create_insights.tooltips.builders.UnitBuilder;
 import dev.warpersan.create_insights.tooltips.providers.InsightsTooltipProvider;
 import net.minecraft.SharedConstants;
@@ -32,7 +32,7 @@ public class PumpTooltipProvider extends InsightsTooltipProvider
 				.ofUnit(UnitBuilder.UnitType.MILLIBUCKETS)
 				.forValue(rate);
 
-		var line = new TextBuilder()
+		var line = CreateInsights.TEXT_BUILDER.get()
 				.label("tooltip.usage.pump")
 				.space()
 				.value(maximumRate)

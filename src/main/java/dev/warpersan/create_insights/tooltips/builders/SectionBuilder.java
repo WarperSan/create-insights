@@ -1,5 +1,6 @@
 package dev.warpersan.create_insights.tooltips.builders;
 
+import dev.warpersan.create_insights.CreateInsights;
 import net.minecraft.network.chat.Component;
 
 import javax.annotation.Nullable;
@@ -54,9 +55,9 @@ public class SectionBuilder
 
 		for (var line : this.lines)
 		{
-			var indented = new TextBuilder()
+			var indented = CreateInsights.TEXT_BUILDER.get()
 					.space()
-					.add(line)
+					.append(line)
 					.component();
 
 			tooltip.add(indented);

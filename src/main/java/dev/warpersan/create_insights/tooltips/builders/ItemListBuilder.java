@@ -1,5 +1,6 @@
 package dev.warpersan.create_insights.tooltips.builders;
 
+import dev.warpersan.create_insights.CreateInsights;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -69,9 +70,9 @@ public class ItemListBuilder
 		var quantity = Component.literal(" x" + stack.getCount())
 				.withStyle(ChatFormatting.DARK_GREEN);
 
-		var itemBuilder = new InsightsBuilder()
-				.add(name)
-				.add(quantity);
+		var itemBuilder = CreateInsights.TEXT_BUILDER.get()
+				.append(name)
+				.append(quantity);
 
 		return itemBuilder.component();
 	}

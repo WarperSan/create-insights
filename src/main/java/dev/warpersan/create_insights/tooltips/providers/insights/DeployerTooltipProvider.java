@@ -1,11 +1,11 @@
 package dev.warpersan.create_insights.tooltips.providers.insights;
 
 import com.simibubi.create.content.kinetics.deployer.DeployerBlockEntity;
+import dev.warpersan.create_insights.CreateInsights;
 import dev.warpersan.create_insights.api.TooltipContext;
 import dev.warpersan.create_insights.helpers.ReflectionHelper;
 import dev.warpersan.create_insights.tooltips.builders.HeaderBuilder;
 import dev.warpersan.create_insights.tooltips.builders.SectionBuilder;
-import dev.warpersan.create_insights.tooltips.builders.TextBuilder;
 import dev.warpersan.create_insights.tooltips.providers.InsightsTooltipProvider;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -52,7 +52,7 @@ public class DeployerTooltipProvider extends InsightsTooltipProvider
 
 		var remainingDurability = maxDamage - currentDamageValue;
 
-		var line = new TextBuilder()
+		var line = CreateInsights.TEXT_BUILDER.get()
 				.label("tooltip.usage.durability")
 				.space()
 				.value(remainingDurability)

@@ -2,8 +2,11 @@ package dev.warpersan.create_insights.tooltips.providers.insights;
 
 import com.simibubi.create.content.redstone.diodes.BrassDiodeBlockEntity;
 import com.simibubi.create.content.redstone.diodes.PulseTimerBlockEntity;
+import dev.warpersan.create_insights.CreateInsights;
 import dev.warpersan.create_insights.api.TooltipContext;
-import dev.warpersan.create_insights.tooltips.builders.*;
+import dev.warpersan.create_insights.tooltips.builders.HeaderBuilder;
+import dev.warpersan.create_insights.tooltips.builders.SectionBuilder;
+import dev.warpersan.create_insights.tooltips.builders.TimeBuilder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.DiodeBlock;
 
@@ -32,7 +35,7 @@ public class PulseTimerTooltipProvider extends BrassDiodeTooltipProvider
 
 		if (pulseTimer.getBlockState().getValue(DiodeBlock.POWERED))
 		{
-			var line = new TextBuilder()
+			var line = CreateInsights.TEXT_BUILDER.get()
 					.label("tooltip.timing.disabled")
 					.component();
 
@@ -49,7 +52,7 @@ public class PulseTimerTooltipProvider extends BrassDiodeTooltipProvider
 					.forTicks(currentTicks)
 					.component();
 
-			var line = new TextBuilder()
+			var line = CreateInsights.TEXT_BUILDER.get()
 					.label("tooltip.timing.pulse")
 					.space()
 					.value(timeComponent)

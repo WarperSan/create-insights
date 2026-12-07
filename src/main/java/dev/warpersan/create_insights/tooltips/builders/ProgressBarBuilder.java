@@ -1,6 +1,7 @@
 package dev.warpersan.create_insights.tooltips.builders;
 
 import com.simibubi.create.foundation.item.TooltipHelper;
+import dev.warpersan.create_insights.CreateInsights;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.MutableComponent;
 
@@ -65,7 +66,7 @@ public class ProgressBarBuilder
 
 		var format = "%3." + precision + "f%%";
 
-		var component = new TextBuilder()
+		var component = CreateInsights.TEXT_BUILDER.get()
 				.text(bar)
 				.space()
 				.text(format, percentage * 100)

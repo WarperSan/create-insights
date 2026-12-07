@@ -2,11 +2,11 @@ package dev.warpersan.create_insights.tooltips.providers.insights;
 
 import com.simibubi.create.content.logistics.tunnel.BrassTunnelBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.ScrollOptionBehaviour;
+import dev.warpersan.create_insights.CreateInsights;
 import dev.warpersan.create_insights.api.TooltipContext;
 import dev.warpersan.create_insights.tooltips.builders.HeaderBuilder;
-import dev.warpersan.create_insights.tooltips.builders.InsightsBuilder;
+import dev.warpersan.create_insights.tooltips.builders.SectionBuilder;
 import dev.warpersan.create_insights.tooltips.providers.InsightsTooltipProvider;
-import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 
 import java.util.List;
@@ -39,19 +39,18 @@ public class BrassTunnelTooltipProvider extends InsightsTooltipProvider
 
 		if (!(rawValue instanceof BrassTunnelBlockEntity.SelectionMode value))
 			return;
+		
+		var selectionComponent = Component.translatable(value.getTranslationKey());
 
-		var header = new HeaderBuilder()
-				.ofType(HeaderBuilder.HeaderType.USAGE)
+		var line = CreateInsights.TEXT_BUILDER.get()
+				.label("tooltip.usage.distribution")
+				.space()
+				.value(selectionComponent)
 				.component();
 
-		tooltip.add(header);
-
-		var builder = new InsightsBuilder();
-
-		builder.translate("tooltip.usage.distribution");
-		builder.space();
-		builder.translatable(ChatFormatting.GOLD, value.getTranslationKey());
-		builder.style(ChatFormatting.DARK_GRAY);
-		builder.indentInto(tooltip);
+		new SectionBuilder()
+				.ofType(HeaderBuilder.HeaderType.USAGE)
+				.line(line)
+				.addTo(tooltip);
 	}
 }

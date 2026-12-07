@@ -1,7 +1,7 @@
 package dev.warpersan.create_insights.tooltips.builders;
 
 import com.simibubi.create.foundation.utility.CreateLang;
-import net.createmod.catnip.lang.LangBuilder;
+import dev.warpersan.create_insights.CreateInsights;
 import net.minecraft.network.chat.MutableComponent;
 
 import javax.annotation.Nullable;
@@ -69,10 +69,10 @@ public class UnitBuilder
 			case DEGREES -> component = CreateLang.translate("generic.unit.degrees").component();
 			case RPM -> component = CreateLang.translate("generic.unit.rpm").component();
 			case STRESS -> component = CreateLang.translate("generic.unit.stress").component();
-			case TICKS -> component = new TextBuilder().translate("tooltip.generic.unit.ticks").component();
-			case SECONDS -> component = new TextBuilder().translate("tooltip.generic.unit.seconds").component();
-			case MINUTES -> component = new TextBuilder().translate("tooltip.generic.unit.minutes").component();
-			case HOURS -> component = new TextBuilder().translate("tooltip.generic.unit.hours").component();
+			case TICKS -> component = CreateInsights.TEXT_BUILDER.get().translate("tooltip.generic.unit.ticks").component();
+			case SECONDS -> component = CreateInsights.TEXT_BUILDER.get().translate("tooltip.generic.unit.seconds").component();
+			case MINUTES -> component = CreateInsights.TEXT_BUILDER.get().translate("tooltip.generic.unit.minutes").component();
+			case HOURS -> component = CreateInsights.TEXT_BUILDER.get().translate("tooltip.generic.unit.hours").component();
 			default -> throw new IllegalStateException("Unexpected value: " + type);
 		}
 
@@ -84,7 +84,7 @@ public class UnitBuilder
 	 */
 	private static MutableComponent getUnitComponent(UnitType type, double value)
 	{
-		return new TextBuilder()
+		return CreateInsights.TEXT_BUILDER.get()
 				.value(value)
 				.unit(type)
 				.component();

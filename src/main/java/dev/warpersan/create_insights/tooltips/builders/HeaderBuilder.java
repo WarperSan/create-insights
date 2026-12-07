@@ -1,5 +1,6 @@
 package dev.warpersan.create_insights.tooltips.builders;
 
+import dev.warpersan.create_insights.CreateInsights;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.MutableComponent;
 
@@ -53,7 +54,7 @@ public class HeaderBuilder
 		if (this.type == null)
 			throw new IllegalStateException("No header type was specified to builder");
 
-		return new TextBuilder()
+		return CreateInsights.TEXT_BUILDER.get()
 				.translate(this.type.langKey)
 				.component()
 				.withStyle(ChatFormatting.GRAY);

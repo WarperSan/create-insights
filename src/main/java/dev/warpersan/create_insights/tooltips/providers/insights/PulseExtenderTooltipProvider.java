@@ -2,8 +2,11 @@ package dev.warpersan.create_insights.tooltips.providers.insights;
 
 import com.simibubi.create.content.redstone.diodes.BrassDiodeBlockEntity;
 import com.simibubi.create.content.redstone.diodes.PulseExtenderBlockEntity;
+import dev.warpersan.create_insights.CreateInsights;
 import dev.warpersan.create_insights.api.TooltipContext;
-import dev.warpersan.create_insights.tooltips.builders.*;
+import dev.warpersan.create_insights.tooltips.builders.HeaderBuilder;
+import dev.warpersan.create_insights.tooltips.builders.SectionBuilder;
+import dev.warpersan.create_insights.tooltips.builders.TimeBuilder;
 import net.minecraft.network.chat.Component;
 
 import java.util.List;
@@ -42,7 +45,7 @@ public class PulseExtenderTooltipProvider extends BrassDiodeTooltipProvider
 
 			var timeComponent = timeBuilder.component();
 
-			var line = new TextBuilder()
+			var line = CreateInsights.TEXT_BUILDER.get()
 					.label("tooltip.timing.stop")
 					.space()
 					.value(timeComponent)
@@ -51,7 +54,7 @@ public class PulseExtenderTooltipProvider extends BrassDiodeTooltipProvider
 			section.line(line);
 		} else
 		{
-			var line = new TextBuilder()
+			var line = CreateInsights.TEXT_BUILDER.get()
 					.label("tooltip.timing.wait")
 					.component();
 

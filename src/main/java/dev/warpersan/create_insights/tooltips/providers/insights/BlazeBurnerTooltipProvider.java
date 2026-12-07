@@ -2,9 +2,12 @@ package dev.warpersan.create_insights.tooltips.providers.insights;
 
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlockEntity;
+import dev.warpersan.create_insights.CreateInsights;
 import dev.warpersan.create_insights.api.TooltipContext;
 import dev.warpersan.create_insights.network.ClientDataCache;
-import dev.warpersan.create_insights.tooltips.builders.*;
+import dev.warpersan.create_insights.tooltips.builders.HeaderBuilder;
+import dev.warpersan.create_insights.tooltips.builders.SectionBuilder;
+import dev.warpersan.create_insights.tooltips.builders.TimeBuilder;
 import dev.warpersan.create_insights.tooltips.providers.InsightsTooltipProvider;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -48,8 +51,8 @@ public class BlazeBurnerTooltipProvider extends InsightsTooltipProvider
 		);
 		var timeDisplay = getTimeDisplay(time, isCreative);
 
-		var line = new TextBuilder()
-				.add(fuelTypeDisplay)
+		var line = CreateInsights.TEXT_BUILDER.get()
+				.append(fuelTypeDisplay)
 				.space()
 				.value(timeDisplay)
 				.component();
@@ -105,7 +108,7 @@ public class BlazeBurnerTooltipProvider extends InsightsTooltipProvider
 			}
 		}
 
-		return new TextBuilder()
+		return CreateInsights.TEXT_BUILDER.get()
 				.translate(langKey)
 				.component()
 				.withStyle(textColor);
@@ -121,7 +124,7 @@ public class BlazeBurnerTooltipProvider extends InsightsTooltipProvider
 			//noinspection UnnecessaryUnicodeEscape
 			var component = Component.literal("\u221E");
 
-			return new TextBuilder().value(component).component();
+			return CreateInsights.TEXT_BUILDER.get().value(component).component();
 		}
 
 		var timeBuilder = new TimeBuilder()

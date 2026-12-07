@@ -1,8 +1,8 @@
 package dev.warpersan.create_insights.tooltips.providers;
 
+import com.simibubi.create.foundation.utility.CreateLang;
 import dev.warpersan.create_insights.api.TooltipContext;
 import dev.warpersan.create_insights.api.interfaces.ITooltipProvider;
-import dev.warpersan.create_insights.tooltips.builders.InsightsBuilder;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 
@@ -35,9 +35,9 @@ public abstract class InsightsTooltipProvider implements ITooltipProvider
 				continue;
 			}
 
-			var subBuilder = new InsightsBuilder().add(component);
-
-			subBuilder.forGoggles(tooltip);
+			CreateLang.builder()
+					.add(component)
+					.forGoggles(tooltip);
 		}
 
 		return tooltip;
