@@ -60,23 +60,23 @@ public class UnitBuilder
 	 */
 	public static MutableComponent getUnitComponent(UnitType type)
 	{
-		LangBuilder builder;
+		MutableComponent component;
 
 		switch (type)
 		{
-			case MILLIBUCKETS -> builder = CreateLang.translate("generic.unit.millibuckets");
-			case BUCKETS -> builder = CreateLang.translate("generic.unit.buckets");
-			case DEGREES -> builder = CreateLang.translate("generic.unit.degrees");
-			case RPM -> builder = CreateLang.translate("generic.unit.rpm");
-			case STRESS -> builder = CreateLang.translate("generic.unit.stress");
-			case TICKS -> builder = new InsightsBuilder().translate("tooltip.generic.unit.ticks");
-			case SECONDS -> builder = new InsightsBuilder().translate("tooltip.generic.unit.seconds");
-			case MINUTES -> builder = new InsightsBuilder().translate("tooltip.generic.unit.minutes");
-			case HOURS -> builder = new InsightsBuilder().translate("tooltip.generic.unit.hours");
+			case MILLIBUCKETS -> component = CreateLang.translate("generic.unit.millibuckets").component();
+			case BUCKETS -> component = CreateLang.translate("generic.unit.buckets").component();
+			case DEGREES -> component = CreateLang.translate("generic.unit.degrees").component();
+			case RPM -> component = CreateLang.translate("generic.unit.rpm").component();
+			case STRESS -> component = CreateLang.translate("generic.unit.stress").component();
+			case TICKS -> component = new TextBuilder().translate("tooltip.generic.unit.ticks").component();
+			case SECONDS -> component = new TextBuilder().translate("tooltip.generic.unit.seconds").component();
+			case MINUTES -> component = new TextBuilder().translate("tooltip.generic.unit.minutes").component();
+			case HOURS -> component = new TextBuilder().translate("tooltip.generic.unit.hours").component();
 			default -> throw new IllegalStateException("Unexpected value: " + type);
 		}
 
-		return builder.component();
+		return component;
 	}
 
 	/**

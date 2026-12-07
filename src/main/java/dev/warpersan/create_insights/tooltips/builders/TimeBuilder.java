@@ -118,7 +118,7 @@ public class TimeBuilder
 			components.add(builder.component());
 		}
 
-		var builder = new InsightsBuilder();
+		var builder = new TextBuilder();
 
 		for (int i = 0; i < components.size(); i++)
 		{

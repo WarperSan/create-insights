@@ -4,10 +4,7 @@ import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlockEntity;
 import dev.warpersan.create_insights.api.TooltipContext;
 import dev.warpersan.create_insights.network.ClientDataCache;
-import dev.warpersan.create_insights.tooltips.builders.HeaderBuilder;
-import dev.warpersan.create_insights.tooltips.builders.InsightsBuilder;
-import dev.warpersan.create_insights.tooltips.builders.TextBuilder;
-import dev.warpersan.create_insights.tooltips.builders.TimeBuilder;
+import dev.warpersan.create_insights.tooltips.builders.*;
 import dev.warpersan.create_insights.tooltips.providers.InsightsTooltipProvider;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -44,12 +41,6 @@ public class BlazeBurnerTooltipProvider extends InsightsTooltipProvider
 		var isCreative = blazeBurner.isCreative();
 		var heatLevel = blazeBurner.getHeatLevelFromBlock();
 
-		var header = new HeaderBuilder()
-				.ofType(HeaderBuilder.HeaderType.HEATING)
-				.component();
-
-		tooltip.add(header);
-
 		var fuelTypeDisplay = getFuelTypeDisplay(
 				fuelType,
 				heatLevel,
@@ -57,11 +48,16 @@ public class BlazeBurnerTooltipProvider extends InsightsTooltipProvider
 		);
 		var timeDisplay = getTimeDisplay(time, isCreative);
 
-		var builder = new InsightsBuilder();
-		builder.add(fuelTypeDisplay);
-		builder.space();
-		builder.add(timeDisplay);
-		builder.indentInto(tooltip);
+		var line = new TextBuilder()
+				.add(fuelTypeDisplay)
+				.space()
+				.value(timeDisplay)
+				.component();
+
+		new SectionBuilder()
+				.ofType(HeaderBuilder.HeaderType.HEATING)
+				.line(line)
+				.addTo(tooltip);
 	}
 
 	/**
@@ -123,7 +119,9 @@ public class BlazeBurnerTooltipProvider extends InsightsTooltipProvider
 		if (isCreative)
 		{
 			//noinspection UnnecessaryUnicodeEscape
-			return Component.literal("\u221E");
+			var component = Component.literal("\u221E");
+
+			return new TextBuilder().value(component).component();
 		}
 
 		var timeBuilder = new TimeBuilder()

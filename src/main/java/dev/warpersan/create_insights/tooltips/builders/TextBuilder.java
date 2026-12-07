@@ -1,5 +1,6 @@
 package dev.warpersan.create_insights.tooltips.builders;
 
+import dev.warpersan.create_insights.CreateInsights;
 import net.createmod.catnip.lang.LangBuilder;
 import net.createmod.catnip.lang.LangNumberFormat;
 import net.minecraft.ChatFormatting;
@@ -18,9 +19,8 @@ public class TextBuilder
 	public enum TextRole
 	{
 		LABEL(ChatFormatting.DARK_GRAY),
-		VALUE(ChatFormatting.DARK_AQUA),
-		ACCENT(ChatFormatting.GOLD),
-		MUTED(ChatFormatting.DARK_GRAY);
+		VALUE(ChatFormatting.AQUA),
+		ACCENT(ChatFormatting.GOLD);
 
 		private final ChatFormatting format;
 
@@ -28,13 +28,13 @@ public class TextBuilder
 		{
 			this.format = format;
 		}
-	}
+		}
 
 	private final LangBuilder builder;
 
 	public TextBuilder()
 	{
-		builder = new InsightsBuilder();
+		builder = new LangBuilder(CreateInsights.MOD_ID);
 	}
 
 	/**
@@ -136,16 +136,6 @@ public class TextBuilder
 	}
 
 	/**
-	 * Stylizes the component with a muted style
-	 */
-	@SuppressWarnings("UnusedReturnValue")
-	public TextBuilder muted()
-	{
-		builder.style(ChatFormatting.DARK_GRAY);
-		return this;
-	}
-
-	/**
 	 * Appends a component
 	 */
 	@SuppressWarnings("UnusedReturnValue")
@@ -164,16 +154,6 @@ public class TextBuilder
 	}
 
 	/**
-	 * Appends an indentation
-	 */
-	@SuppressWarnings("UnusedReturnValue")
-	public TextBuilder indent()
-	{
-		builder.space();
-		return this;
-	}
-
-	/**
 	 * Appends the unit of a rate
 	 */
 	public TextBuilder per(@NotNull UnitBuilder.UnitType unit)
@@ -183,7 +163,20 @@ public class TextBuilder
 		return space()
 				.divider()
 				.space()
-				.append(TextRole.MUTED, unitComponent);
+				.append(unitComponent);
+	}
+
+	/**
+	 * Appends the maximum of a fraction
+	 */
+	public TextBuilder outOf(@NotNull Number max)
+	{
+		var component = Component.literal(format(max));
+
+		return space()
+				.divider()
+				.space()
+				.append(component);
 	}
 
 	/**
@@ -221,5 +214,10 @@ public class TextBuilder
 				.translate(langKey, args);
 
 		return builder.component();
+	}
+
+	private static String format(@NotNull Number number)
+	{
+		return LangNumberFormat.format(number.doubleValue());
 	}
 }

@@ -1,7 +1,8 @@
 package dev.warpersan.create_insights.tooltips.categories;
 
+import com.simibubi.create.foundation.utility.CreateLang;
 import dev.warpersan.create_insights.api.interfaces.ITooltipCategory;
-import dev.warpersan.create_insights.tooltips.builders.InsightsBuilder;
+import dev.warpersan.create_insights.tooltips.builders.TextBuilder;
 import net.minecraft.network.chat.Component;
 
 import java.util.ArrayList;
@@ -23,9 +24,13 @@ public class InsightsTooltipCategory implements ITooltipCategory
 	{
 		var header = new ArrayList<Component>();
 
-		var builder = new InsightsBuilder().translate("gui.goggles.insights_stats");
+		var label = new TextBuilder()
+				.translate("gui.goggles.insights_stats")
+				.component();
 
-		builder.forGoggles(header);
+		CreateLang.builder()
+				.add(label)
+				.forGoggles(header);
 
 		return header;
 	}

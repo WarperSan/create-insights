@@ -4,6 +4,7 @@ import com.simibubi.create.content.kinetics.deployer.DeployerBlockEntity;
 import dev.warpersan.create_insights.api.TooltipContext;
 import dev.warpersan.create_insights.helpers.ReflectionHelper;
 import dev.warpersan.create_insights.tooltips.builders.HeaderBuilder;
+import dev.warpersan.create_insights.tooltips.builders.SectionBuilder;
 import dev.warpersan.create_insights.tooltips.builders.TextBuilder;
 import dev.warpersan.create_insights.tooltips.providers.InsightsTooltipProvider;
 import net.minecraft.core.component.DataComponents;
@@ -51,24 +52,16 @@ public class DeployerTooltipProvider extends InsightsTooltipProvider
 
 		var remainingDurability = maxDamage - currentDamageValue;
 
-		var header = new HeaderBuilder()
-				.ofType(HeaderBuilder.HeaderType.USAGE)
-				.component();
-
-		tooltip.add(header);
-
-		var text = new TextBuilder()
-				.indent()
-				.translate("tooltip.usage.durability")
+		var line = new TextBuilder()
+				.label("tooltip.usage.durability")
 				.space()
 				.value(remainingDurability)
-				.space()
-				.divider()
-				.space()
-				.text(maxDamage)
-				.muted()
+				.outOf(maxDamage)
 				.component();
 
-		tooltip.add(text);
+		new SectionBuilder()
+				.ofType(HeaderBuilder.HeaderType.USAGE)
+				.line(line)
+				.addTo(tooltip);
 	}
 }
