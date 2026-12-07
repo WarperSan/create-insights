@@ -127,17 +127,6 @@ public class TextBuilder
 	}
 
 	/**
-	 * Appends a text component
-	 */
-	@SuppressWarnings("UnusedReturnValue")
-	public TextBuilder append(@NotNull String text)
-	{
-		var component = Component.literal(text);
-
-		return append(component);
-	}
-
-	/**
 	 * Appends a localized label
 	 */
 	public TextBuilder label(@NotNull String langKey, Object @NotNull ... args)
@@ -194,5 +183,16 @@ public class TextBuilder
 				.withStyle(format);
 
 		return append(newComponent);
+	}
+
+	/**
+	 * Appends a text component
+	 */
+	@SuppressWarnings("UnusedReturnValue")
+	private TextBuilder append(@NotNull String text)
+	{
+		var component = Component.literal(text);
+
+		return append(component);
 	}
 }
