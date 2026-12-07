@@ -66,7 +66,7 @@ public class TextBuilder
 		var content = LangNumberFormat.format(value.doubleValue());
 		var component = Component.literal(content);
 
-		return append(TextRole.VALUE, component);
+		return value(component);
 	}
 
 	/**
@@ -77,6 +77,15 @@ public class TextBuilder
 	{
 		var component = unit.component();
 
+		return value(component);
+	}
+
+	/**
+	 * Appends a component as a value
+	 */
+	@SuppressWarnings("UnusedReturnValue")
+	public TextBuilder value(Component component)
+	{
 		return append(TextRole.VALUE, component);
 	}
 

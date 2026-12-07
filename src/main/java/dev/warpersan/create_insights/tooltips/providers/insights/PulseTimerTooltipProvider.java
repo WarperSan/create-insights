@@ -3,10 +3,7 @@ package dev.warpersan.create_insights.tooltips.providers.insights;
 import com.simibubi.create.content.redstone.diodes.BrassDiodeBlockEntity;
 import com.simibubi.create.content.redstone.diodes.PulseTimerBlockEntity;
 import dev.warpersan.create_insights.api.TooltipContext;
-import dev.warpersan.create_insights.tooltips.builders.HeaderBuilder;
-import dev.warpersan.create_insights.tooltips.builders.InsightsBuilder;
-import dev.warpersan.create_insights.tooltips.builders.TimeBuilder;
-import net.minecraft.ChatFormatting;
+import dev.warpersan.create_insights.tooltips.builders.*;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.DiodeBlock;
 
@@ -30,55 +27,37 @@ public class PulseTimerTooltipProvider extends BrassDiodeTooltipProvider
 
 		var percent = 1 - pulseTimer.getProgress();
 
-		var header = new HeaderBuilder()
-				.ofType(HeaderBuilder.HeaderType.TIMING)
-				.component();
-
-		tooltip.add(header);
+		var section = new SectionBuilder()
+				.ofType(HeaderBuilder.HeaderType.TIMING);
 
 		if (pulseTimer.getBlockState().getValue(DiodeBlock.POWERED))
 		{
-			var disabledBuilder = new InsightsBuilder();
+			var line = new TextBuilder()
+					.label("tooltip.timing.disabled")
+					.component();
 
-			disabledBuilder.translate("tooltip.timing.disabled")
-					.style(ChatFormatting.DARK_GRAY);
-
-			disabledBuilder.indentInto(tooltip);
+			section.line(line);
 		} else
 		{
-			var timeDisplay = getTimeDisplay(time, percent);
+			var currentTicks = (int) Math.floor(time * percent);
 
-			var builder = new InsightsBuilder();
-			builder.add(timeDisplay);
-			builder.indentInto(tooltip);
+			var timeComponent = new TimeBuilder()
+					.addScale(TimeBuilder.TimeScale.HOURS)
+					.addScale(TimeBuilder.TimeScale.MINUTES)
+					.addScale(TimeBuilder.TimeScale.SECONDS)
+					.addScale(TimeBuilder.TimeScale.TICKS)
+					.forTicks(currentTicks)
+					.component();
+
+			var line = new TextBuilder()
+					.label("tooltip.timing.pulse")
+					.space()
+					.value(timeComponent)
+					.component();
+
+			section.line(line);
 		}
-	}
 
-	/**
-	 * Creates a component for the given time in ticks
-	 */
-	private static Component getTimeDisplay(int ticks, float progress)
-	{
-		var currentTicks = (int) Math.floor(ticks * progress);
-
-		var timeBuilder = new TimeBuilder()
-				.addScale(TimeBuilder.TimeScale.HOURS)
-				.addScale(TimeBuilder.TimeScale.MINUTES)
-				.addScale(TimeBuilder.TimeScale.SECONDS)
-				.addScale(TimeBuilder.TimeScale.TICKS)
-				.forTicks(currentTicks);
-
-		var time = timeBuilder.component().withStyle(ChatFormatting.DARK_AQUA);
-
-		var builder = new InsightsBuilder();
-
-		builder.translate("tooltip.timing.pulse")
-				.style(ChatFormatting.DARK_GRAY);
-
-		builder.space();
-
-		builder.add(time);
-
-		return builder.component();
+		section.addTo(tooltip);
 	}
 }
