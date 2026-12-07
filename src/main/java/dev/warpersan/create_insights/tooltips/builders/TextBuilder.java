@@ -14,23 +14,6 @@ import java.util.function.Supplier;
  */
 public class TextBuilder
 {
-	/**
-	 * Enum used to define the role of a segment of text
-	 */
-	public enum TextRole
-	{
-		LABEL(ChatFormatting.DARK_GRAY),
-		VALUE(ChatFormatting.AQUA),
-		ACCENT(ChatFormatting.GOLD);
-
-		private final ChatFormatting format;
-
-		TextRole(ChatFormatting format)
-		{
-			this.format = format;
-		}
-	}
-
 	private final Supplier<LangBuilder> builderSupplier;
 	private final LangBuilder builder;
 
@@ -89,7 +72,7 @@ public class TextBuilder
 	@SuppressWarnings("UnusedReturnValue")
 	public TextBuilder value(Component component)
 	{
-		return append(TextRole.VALUE, component);
+		return append(ChatFormatting.AQUA, component);
 	}
 
 	/**
@@ -157,7 +140,7 @@ public class TextBuilder
 				.translate(langKey, args)
 				.component();
 
-		return append(TextRole.LABEL, component);
+		return append(ChatFormatting.DARK_GRAY, component);
 	}
 
 	/**
@@ -197,11 +180,11 @@ public class TextBuilder
 	/**
 	 * Appends the given component with the given role
 	 */
-	private TextBuilder append(TextRole role, Component component)
+	private TextBuilder append(ChatFormatting format, Component component)
 	{
 		var newComponent = Component.empty()
 				.append(component)
-				.withStyle(role.format);
+				.withStyle(format);
 
 		return append(newComponent);
 	}
