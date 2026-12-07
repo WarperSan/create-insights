@@ -39,8 +39,7 @@ public class TextBuilder
 	@SuppressWarnings("UnusedReturnValue")
 	public TextBuilder space()
 	{
-		builder.space();
-		return this;
+		return append(" ");
 	}
 
 	/**
@@ -81,8 +80,7 @@ public class TextBuilder
 	@SuppressWarnings("UnusedReturnValue")
 	public TextBuilder divider()
 	{
-		builder.text("/");
-		return this;
+		return append("/");
 	}
 
 	/**
@@ -93,8 +91,7 @@ public class TextBuilder
 	{
 		var string = value.toString();
 
-		builder.text(string);
-		return this;
+		return append(string);
 	}
 
 	/**
@@ -105,8 +102,7 @@ public class TextBuilder
 	{
 		var string = String.format(format, args);
 
-		builder.text(string);
-		return this;
+		return append(string);
 	}
 
 	/**
@@ -117,8 +113,7 @@ public class TextBuilder
 	{
 		var component = UnitBuilder.getUnitComponent(type);
 
-		builder.add(component);
-		return this;
+		return append(component);
 	}
 
 	/**
@@ -129,6 +124,17 @@ public class TextBuilder
 	{
 		builder.add(component);
 		return this;
+	}
+
+	/**
+	 * Appends a text component
+	 */
+	@SuppressWarnings("UnusedReturnValue")
+	public TextBuilder append(@NotNull String text)
+	{
+		var component = Component.literal(text);
+
+		return append(component);
 	}
 
 	/**
