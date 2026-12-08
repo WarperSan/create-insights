@@ -1,10 +1,12 @@
 package dev.warpersan.create_insights;
 
 import com.mojang.logging.LogUtils;
-import dev.warpersan.create_insights.events.ClientEvents;
 import dev.warpersan.create_insights.events.ServerEvents;
+import dev.warpersan.create_insights.events.client.ClientGameEvents;
+import dev.warpersan.create_insights.events.client.ClientModEvents;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.common.NeoForge;
 import org.slf4j.Logger;
 
 @Mod(CreateInsights.MOD_ID)
@@ -15,7 +17,8 @@ public class CreateInsights
 
 	public CreateInsights(IEventBus modEventBus)
 	{
-		modEventBus.register(ClientEvents.class);
+		modEventBus.register(ClientModEvents.class);
 		modEventBus.register(ServerEvents.class);
+		NeoForge.EVENT_BUS.register(ClientGameEvents.class);
 	}
 }

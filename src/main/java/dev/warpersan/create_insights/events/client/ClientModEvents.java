@@ -1,37 +1,69 @@
-package dev.warpersan.create_insights;
+package dev.warpersan.create_insights.events.client;
 
+import dev.warpersan.create_insights.CreateInsights;
 import dev.warpersan.create_insights.api.TooltipCollector;
 import dev.warpersan.create_insights.api.registries.TooltipCategoryRegistry;
 import dev.warpersan.create_insights.network.ClientDataCache;
+import dev.warpersan.create_insights.network.ResponseDataPayload;
+import dev.warpersan.create_insights.overlays.goggles.GoggleOverlayRenderer;
 import dev.warpersan.create_insights.tooltips.providers.create.DisplayAssemblyExceptionsTooltipProvider;
 import dev.warpersan.create_insights.tooltips.providers.create.HaveGoggleInformationTooltipProvider;
 import dev.warpersan.create_insights.tooltips.providers.create.HaveHoveringInformationTooltipProvider;
 import dev.warpersan.create_insights.tooltips.providers.create.PistonExtensionPoleTooltipProvider;
 import dev.warpersan.create_insights.tooltips.providers.insights.*;
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
-import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
-import net.neoforged.neoforge.client.gui.ConfigurationScreen;
-import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.neoforged.neoforge.registries.NewRegistryEvent;
 
-@Mod(value = CreateInsights.MOD_ID, dist = Dist.CLIENT)
-@EventBusSubscriber(Dist.CLIENT)
-public class CreateInsightsClient
+/**
+ * Events ran on the client side related to the modding framework
+ */
+@EventBusSubscriber(value = Dist.CLIENT, modid = CreateInsights.MOD_ID)
+public final class ClientModEvents
 {
-	public CreateInsightsClient(ModContainer container)
+	public ClientModEvents(ModContainer container)
 	{
 		var eventBus = container.getEventBus();
 
-		if (eventBus != null)
-		{
-			TooltipCategoryRegistry.CATEGORIES.register(eventBus);
-		}
+		if (eventBus == null)
+			return;
 
-		container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
+		TooltipCategoryRegistry.CATEGORIES.register(eventBus);
+	}
+
+	@SubscribeEvent
+	private static void registerPayloadEvents(RegisterPayloadHandlersEvent event)
+	{
+		var registrar = event.registrar("1");
+
+		registrar.playToClient(
+				ResponseDataPayload.TYPE,
+				ResponseDataPayload.CODEC,
+				(payload, context) -> ClientDataCache.handleResponse(payload)
+		);
+	}
+
+	@SubscribeEvent
+	private static void registerGuiEvents(RegisterGuiLayersEvent event)
+	{
+		event.registerAbove(
+				VanillaGuiLayers.HOTBAR,
+				ResourceLocation.fromNamespaceAndPath(CreateInsights.MOD_ID, "goggle_info"),
+				GoggleOverlayRenderer.OVERLAY
+		);
+	}
+
+	@SubscribeEvent
+	private static void registerRegistries(NewRegistryEvent event)
+	{
+		event.register(TooltipCategoryRegistry.REGISTRY);
 	}
 
 	@SubscribeEvent
@@ -57,18 +89,5 @@ public class CreateInsightsClient
 		TooltipCollector.addProvider(TooltipCategoryRegistry.INSIGHTS, BrassTunnelTooltipProvider::new);
 		TooltipCollector.addProvider(TooltipCategoryRegistry.INSIGHTS, MechanicalArmTooltipProvider::new);
 	}
-
-	@SubscribeEvent
-	private static void onLeave(ClientPlayerNetworkEvent.LoggingOut event)
-	{
-		var player = event.getPlayer();
-
-		if (player == null)
-			return;
-
-		if (!player.isLocalPlayer())
-			return;
-
-		ClientDataCache.clear();
-	}
 }
+
