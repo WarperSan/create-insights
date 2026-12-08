@@ -3,8 +3,6 @@ package dev.warpersan.create_insights.events.client;
 import dev.warpersan.create_insights.CreateInsights;
 import dev.warpersan.create_insights.api.TooltipCollector;
 import dev.warpersan.create_insights.api.registries.TooltipCategoryRegistry;
-import dev.warpersan.create_insights.network.ClientDataCache;
-import dev.warpersan.create_insights.network.ResponseDataPayload;
 import dev.warpersan.create_insights.overlays.goggles.GoggleOverlayRenderer;
 import dev.warpersan.create_insights.tooltips.providers.create.DisplayAssemblyExceptionsTooltipProvider;
 import dev.warpersan.create_insights.tooltips.providers.create.HaveGoggleInformationTooltipProvider;
@@ -14,42 +12,18 @@ import dev.warpersan.create_insights.tooltips.providers.insights.*;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
-import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.registries.NewRegistryEvent;
 
 /**
  * Events ran on the client side related to the modding framework
  */
-@EventBusSubscriber(value = Dist.CLIENT, modid = CreateInsights.MOD_ID)
+@EventBusSubscriber(value = Dist.CLIENT)
 public final class ClientModEvents
 {
-	public ClientModEvents(ModContainer container)
-	{
-		var eventBus = container.getEventBus();
-
-		if (eventBus == null)
-			return;
-
-		TooltipCategoryRegistry.CATEGORIES.register(eventBus);
-	}
-
-	@SubscribeEvent
-	private static void registerPayloadEvents(RegisterPayloadHandlersEvent event)
-	{
-		var registrar = event.registrar("1");
-
-		registrar.playToClient(
-				ResponseDataPayload.TYPE,
-				ResponseDataPayload.CODEC,
-				(payload, context) -> ClientDataCache.handleResponse(payload)
-		);
-	}
-
 	@SubscribeEvent
 	private static void registerGuiEvents(RegisterGuiLayersEvent event)
 	{

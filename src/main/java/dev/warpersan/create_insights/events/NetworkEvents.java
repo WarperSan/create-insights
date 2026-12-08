@@ -1,20 +1,18 @@
 package dev.warpersan.create_insights.events;
 
+import dev.warpersan.create_insights.network.ClientDataCache;
 import dev.warpersan.create_insights.network.RequestDataPayload;
+import dev.warpersan.create_insights.network.ResponseDataPayload;
 import dev.warpersan.create_insights.network.ServerDataCache;
-import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
-/**
- * Class holding events ran on the server side
- */
-@EventBusSubscriber(Dist.DEDICATED_SERVER)
-public class ServerEvents
+@EventBusSubscriber
+public final class NetworkEvents
 {
 	@SubscribeEvent
-	public static void registerPayloadEvents(RegisterPayloadHandlersEvent event)
+	private static void registerPayloads(RegisterPayloadHandlersEvent event)
 	{
 		var registrar = event.registrar("1");
 
@@ -22,6 +20,12 @@ public class ServerEvents
 				RequestDataPayload.TYPE,
 				RequestDataPayload.CODEC,
 				ServerDataCache::handleRequest
+		);
+
+		registrar.playToClient(
+				ResponseDataPayload.TYPE,
+				ResponseDataPayload.CODEC,
+				(payload, context) -> ClientDataCache.handleResponse(payload)
 		);
 	}
 }
