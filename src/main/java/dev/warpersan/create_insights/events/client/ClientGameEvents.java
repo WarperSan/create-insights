@@ -1,6 +1,6 @@
 package dev.warpersan.create_insights.events.client;
 
-import dev.warpersan.create_insights.network.ClientDataCache;
+import dev.warpersan.create_insights.network.cache.ClientDataCache;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
