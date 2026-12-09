@@ -1,6 +1,5 @@
-package dev.warpersan.create_insights.helpers;
+package dev.warpersan.create_insights.helpers.reflection;
 
-import dev.warpersan.create_insights.helpers.reflection.FieldCache;
 import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nullable;
