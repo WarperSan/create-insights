@@ -1,5 +1,7 @@
-package dev.warpersan.create_insights.network;
+package dev.warpersan.create_insights.network.cache;
 
+import dev.warpersan.create_insights.network.payloads.RequestDataPayload;
+import dev.warpersan.create_insights.network.payloads.ResponseDataPayload;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.entity.BlockEntity;

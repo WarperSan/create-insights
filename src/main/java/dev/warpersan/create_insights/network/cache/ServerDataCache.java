@@ -1,7 +1,9 @@
-package dev.warpersan.create_insights.network;
+package dev.warpersan.create_insights.network.cache;
 
 import dev.warpersan.create_insights.CreateInsights;
-import dev.warpersan.create_insights.helpers.ReflectionHelper;
+import dev.warpersan.create_insights.helpers.reflection.ReflectionHelper;
+import dev.warpersan.create_insights.network.payloads.RequestDataPayload;
+import dev.warpersan.create_insights.network.payloads.ResponseDataPayload;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.neoforge.network.handling.IPayloadContext;

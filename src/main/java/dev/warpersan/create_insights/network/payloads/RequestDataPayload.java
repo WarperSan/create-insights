@@ -1,4 +1,4 @@
-package dev.warpersan.create_insights.network;
+package dev.warpersan.create_insights.network.payloads;
 
 import dev.warpersan.create_insights.CreateInsights;
 import net.minecraft.core.BlockPos;
