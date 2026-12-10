@@ -58,12 +58,12 @@ public class PulseRepeaterTooltipProvider extends BrassDiodeTooltipProvider
 
 		var currentTicks = (int) Math.floor(ticks * progress);
 
-		var timeBuilder = new TimeBuilder()
-				.addScale(TimeBuilder.TimeScale.HOURS)
-				.addScale(TimeBuilder.TimeScale.MINUTES)
-				.addScale(TimeBuilder.TimeScale.SECONDS)
-				.addScale(TimeBuilder.TimeScale.TICKS)
-				.forTicks(currentTicks);
+		var timeBuilder = TimeBuilder.forTicks(
+				currentTicks,
+				TimeBuilder.TimeScale.MINUTES,
+				TimeBuilder.TimeScale.SECONDS,
+				TimeBuilder.TimeScale.TICKS
+		);
 
 		var time = timeBuilder.component().withStyle(ChatFormatting.DARK_AQUA);
 

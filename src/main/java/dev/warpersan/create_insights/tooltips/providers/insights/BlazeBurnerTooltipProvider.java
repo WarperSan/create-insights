@@ -129,10 +129,11 @@ public class BlazeBurnerTooltipProvider extends InsightsTooltipProvider
 
 		if (!isCreative)
 		{
-			var timeBuilder = new TimeBuilder()
-					.addScale(TimeBuilder.TimeScale.MINUTES)
-					.addScale(TimeBuilder.TimeScale.SECONDS)
-					.forTicks(ticks);
+			var timeBuilder = TimeBuilder.forTicks(
+					ticks,
+					TimeBuilder.TimeScale.MINUTES,
+					TimeBuilder.TimeScale.SECONDS
+			);
 
 			component = timeBuilder.component();
 		} else

@@ -5,12 +5,14 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.EnumSet;
+import java.util.Objects;
 
 /**
  * Builder used to convert ticks into a readable format
  */
-public class TimeBuilder
+public final class TimeBuilder
 {
 	/**
 	 * Enum used to define the scale of the time
@@ -19,34 +21,35 @@ public class TimeBuilder
 	{
 		TICKS,
 		SECONDS,
-		MINUTES,
-		HOURS
+		MINUTES
 	}
 
 	private final EnumSet<TimeScale> scale;
-	private int tickAmount;
+	private final int ticks;
 
-	public TimeBuilder()
+	private TimeBuilder(EnumSet<TimeScale> scale, int ticks)
 	{
-		this.scale = EnumSet.noneOf(TimeScale.class);
+		this.scale = scale.clone();
+		this.ticks = ticks;
 	}
 
 	/**
-	 * Adds the given scale to the current scale
+	 * Creates a builder for the given time and display scales
 	 */
-	public TimeBuilder addScale(TimeScale scale)
+	public static TimeBuilder forTicks(int ticks, TimeScale... scales)
 	{
-		this.scale.add(scale);
-		return this;
-	}
+		if (ticks < 0)
+			throw new IllegalArgumentException("Time cannot be negative.");
 
-	/**
-	 * Sets the amount of time to the given amount of ticks
-	 */
-	public TimeBuilder forTicks(int ticks)
-	{
-		this.tickAmount = ticks;
-		return this;
+		if (scales.length == 0)
+			throw new IllegalArgumentException("At least one scale must be provided.");
+
+		Objects.requireNonNull(scales);
+
+		var scaleSet = EnumSet.noneOf(TimeScale.class);
+		scaleSet.addAll(Arrays.asList(scales));
+
+		return new TimeBuilder(scaleSet, ticks);
 	}
 
 	/**
@@ -60,21 +63,10 @@ public class TimeBuilder
 		var totalMilliseconds = (int) Math.floor(totalTicks * millisecondsPerTick);
 		var totalSeconds = totalMilliseconds / 1000;
 
-		// Display hours
-		if (scale.contains(TimeScale.HOURS))
-		{
-			var hours = totalSeconds / 3600;
-
-			if (hours > 0)
-			{
-				components.add(UnitBuilder.hours(hours).component());
-			}
-		}
-
 		// Display minutes
 		if (scale.contains(TimeScale.MINUTES))
 		{
-			var minutes = (totalSeconds % 3600) / 60;
+			var minutes = totalSeconds / 60;
 
 			if (minutes > 0)
 			{
@@ -122,6 +114,6 @@ public class TimeBuilder
 	 */
 	public MutableComponent component()
 	{
-		return getTime(this.tickAmount, this.scale);
+		return getTime(this.ticks, this.scale);
 	}
 }
