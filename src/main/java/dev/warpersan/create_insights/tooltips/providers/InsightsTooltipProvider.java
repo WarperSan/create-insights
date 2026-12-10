@@ -1,6 +1,6 @@
 package dev.warpersan.create_insights.tooltips.providers;
 
-import dev.warpersan.create_insights.api.TooltipContext;
+import dev.warpersan.create_insights.api.WorldContext;
 import dev.warpersan.create_insights.api.interfaces.ITooltipProvider;
 import dev.warpersan.create_insights.tooltips.builders.InsightsBuilder;
 import net.minecraft.network.chat.CommonComponents;
@@ -15,7 +15,7 @@ import java.util.List;
 public abstract class InsightsTooltipProvider implements ITooltipProvider
 {
 	@Override
-	public List<Component> provide(TooltipContext context)
+	public List<Component> provide(WorldContext context)
 	{
 		// Skip if not wearing goggles
 		if (!context.isWearingGoggles())
@@ -43,5 +43,5 @@ public abstract class InsightsTooltipProvider implements ITooltipProvider
 		return tooltip;
 	}
 
-	protected abstract void onProvide(TooltipContext context, List<Component> tooltip);
+	protected abstract void onProvide(WorldContext context, List<Component> tooltip);
 }

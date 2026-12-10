@@ -2,7 +2,7 @@ package dev.warpersan.create_insights.tooltips.providers.insights;
 
 import com.simibubi.create.content.kinetics.mechanicalArm.ArmBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.ScrollOptionBehaviour;
-import dev.warpersan.create_insights.api.TooltipContext;
+import dev.warpersan.create_insights.api.WorldContext;
 import dev.warpersan.create_insights.tooltips.builders.InsightsBuilder;
 import dev.warpersan.create_insights.tooltips.providers.InsightsTooltipProvider;
 import net.minecraft.ChatFormatting;
@@ -16,7 +16,7 @@ import java.util.List;
 public class MechanicalArmTooltipProvider extends InsightsTooltipProvider
 {
 	@Override
-	protected void onProvide(TooltipContext context, List<Component> tooltip)
+	protected void onProvide(WorldContext context, List<Component> tooltip)
 	{
 		var arm = context.getBlockEntity(ArmBlockEntity.class);
 

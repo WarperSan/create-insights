@@ -3,7 +3,7 @@ package dev.warpersan.create_insights.overlays.goggles;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.foundation.blockEntity.behaviour.ValueBox;
 import dev.warpersan.create_insights.api.TooltipCollector;
-import dev.warpersan.create_insights.api.TooltipContext;
+import dev.warpersan.create_insights.api.WorldContext;
 import net.createmod.catnip.outliner.Outliner;
 import net.createmod.catnip.outliner.Outliner.OutlineEntry;
 import net.minecraft.client.DeltaTracker;
@@ -55,7 +55,7 @@ public class GoggleOverlayRenderer implements LayeredDraw.Layer
 
 		var pos = result.getBlockPos();
 
-		var context = new TooltipContext(world, player, pos);
+		var context = new WorldContext(world, player, pos);
 		var tooltip = TooltipCollector.collect(context);
 
 		if (tooltip.isEmpty())

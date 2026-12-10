@@ -1,7 +1,7 @@
 package dev.warpersan.create_insights.tooltips.providers.insights;
 
 import com.simibubi.create.content.fluids.pump.PumpBlockEntity;
-import dev.warpersan.create_insights.api.TooltipContext;
+import dev.warpersan.create_insights.api.WorldContext;
 import dev.warpersan.create_insights.tooltips.builders.InsightsBuilder;
 import dev.warpersan.create_insights.tooltips.builders.UnitBuilder;
 import dev.warpersan.create_insights.tooltips.providers.InsightsTooltipProvider;
@@ -17,7 +17,7 @@ import java.util.List;
 public class PumpTooltipProvider extends InsightsTooltipProvider
 {
 	@Override
-	protected void onProvide(TooltipContext context, List<Component> tooltip)
+	protected void onProvide(WorldContext context, List<Component> tooltip)
 	{
 		var pump = context.getBlockEntity(PumpBlockEntity.class);
 

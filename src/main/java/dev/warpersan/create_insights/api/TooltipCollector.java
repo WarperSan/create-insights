@@ -24,7 +24,7 @@ public final class TooltipCollector
 	/**
 	 * Collects the tooltips shown for the given context
 	 */
-	public static List<Component> collect(TooltipContext context)
+	public static List<Component> collect(WorldContext context)
 	{
 		var components = new ArrayList<Component>();
 
