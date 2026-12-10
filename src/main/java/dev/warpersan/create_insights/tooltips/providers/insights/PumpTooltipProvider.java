@@ -31,7 +31,7 @@ public class PumpTooltipProvider extends InsightsTooltipProvider
 		var speed = Math.abs(pump.getSpeed());
 		var rate = Math.floor(speed * 0.5 * SharedConstants.TICKS_PER_SECOND);
 
-		var rateComponent = UnitBuilder.of(rate, UnitBuilder.UnitType.MILLIBUCKETS)
+		var rateComponent = UnitBuilder.millibuckets(rate)
 				.component()
 				.withStyle(ChatFormatting.BLUE);
 
@@ -44,7 +44,7 @@ public class PumpTooltipProvider extends InsightsTooltipProvider
 				.space()
 				.add(rateComponent)
 				.text(ChatFormatting.GRAY, "/")
-				.add(UnitBuilder.getUnitComponent(UnitBuilder.UnitType.SECONDS).withStyle(ChatFormatting.DARK_GRAY))
+				.add(UnitBuilder.secondsUnitComponent().withStyle(ChatFormatting.DARK_GRAY))
 				.style(ChatFormatting.GRAY)
 				.addTo(tooltip);
 	}

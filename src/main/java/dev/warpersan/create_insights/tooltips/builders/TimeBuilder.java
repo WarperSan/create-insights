@@ -67,9 +67,7 @@ public class TimeBuilder
 
 			if (hours > 0)
 			{
-				var builder = UnitBuilder.of(hours, UnitBuilder.UnitType.HOURS);
-
-				components.add(builder.component());
+				components.add(UnitBuilder.hours(hours).component());
 			}
 		}
 
@@ -80,9 +78,7 @@ public class TimeBuilder
 
 			if (minutes > 0)
 			{
-				var builder = UnitBuilder.of(minutes, UnitBuilder.UnitType.MINUTES);
-
-				components.add(builder.component());
+				components.add(UnitBuilder.minutes(minutes).component());
 			}
 		}
 
@@ -93,23 +89,17 @@ public class TimeBuilder
 
 			if (seconds > 0)
 			{
-				var builder = UnitBuilder.of(seconds, UnitBuilder.UnitType.SECONDS);
-
-				components.add(builder.component());
+				components.add(UnitBuilder.seconds(seconds).component());
 			}
 		}
 
 		// Fallback if too small
 		if (totalTicks < SharedConstants.TICKS_PER_SECOND)
 		{
-			UnitBuilder builder;
-
 			if (scale.contains(TimeScale.TICKS))
-				builder = UnitBuilder.of(totalTicks, UnitBuilder.UnitType.TICKS);
+				components.add(UnitBuilder.ticks(totalTicks).component());
 			else
-				builder = UnitBuilder.of(0, UnitBuilder.UnitType.SECONDS);
-
-			components.add(builder.component());
+				components.add(UnitBuilder.seconds(0).component());
 		}
 
 		var builder = new InsightsBuilder();

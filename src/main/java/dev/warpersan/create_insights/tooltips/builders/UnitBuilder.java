@@ -13,7 +13,7 @@ public class UnitBuilder
 	 * Enum used to define the unit of the number
 	 */
 	@SuppressWarnings("SpellCheckingInspection")
-	public enum UnitType
+	private enum UnitType
 	{
 		MILLIBUCKETS,
 		BUCKETS,
@@ -38,15 +38,93 @@ public class UnitBuilder
 	/**
 	 * Creates a new builder with the given unit
 	 */
-	public static UnitBuilder of(Number value, UnitType unit)
+	private static UnitBuilder of(Number value, UnitType unit)
 	{
 		return new UnitBuilder(value, unit);
 	}
 
 	/**
-	 * Gets the component related to the given unit
+	 * Creates a builder for displaying a value in millibuckets
 	 */
-	public static MutableComponent getUnitComponent(UnitType type)
+	@SuppressWarnings("SpellCheckingInspection")
+	public static UnitBuilder millibuckets(Number value)
+	{
+		return of(value, UnitType.MILLIBUCKETS);
+	}
+
+	/**
+	 * Creates a builder for displaying a value in buckets
+	 */
+	public static UnitBuilder buckets(Number value)
+	{
+		return of(value, UnitType.BUCKETS);
+	}
+
+	/**
+	 * Creates a builder for displaying a value in degrees
+	 */
+	public static UnitBuilder degrees(Number value)
+	{
+		return of(value, UnitType.DEGREES);
+	}
+
+	/**
+	 * Creates a builder for displaying a value in RPM
+	 */
+	public static UnitBuilder rpm(Number value)
+	{
+		return of(value, UnitType.RPM);
+	}
+
+	/**
+	 * Creates a builder for displaying a value in stress units
+	 */
+	public static UnitBuilder stress(Number value)
+	{
+		return of(value, UnitType.STRESS);
+	}
+
+	/**
+	 * Creates a builder for displaying a value in ticks
+	 */
+	public static UnitBuilder ticks(Number value)
+	{
+		return of(value, UnitType.TICKS);
+	}
+
+	/**
+	 * Creates a builder for displaying a value in seconds
+	 */
+	public static UnitBuilder seconds(Number value)
+	{
+		return of(value, UnitType.SECONDS);
+	}
+
+	/**
+	 * Creates a builder for displaying a value in minutes
+	 */
+	public static UnitBuilder minutes(Number value)
+	{
+		return of(value, UnitType.MINUTES);
+	}
+
+	/**
+	 * Creates a builder for displaying a value in hours
+	 */
+	public static UnitBuilder hours(Number value)
+	{
+		return of(value, UnitType.HOURS);
+	}
+
+	/**
+	 * Gets the component for seconds
+	 */
+	public static MutableComponent secondsUnitComponent()
+	{
+		return getUnitComponent(UnitType.SECONDS);
+	}
+
+	private static MutableComponent getUnitComponent(UnitType type)
 	{
 		LangBuilder builder;
 
