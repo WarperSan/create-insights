@@ -31,9 +31,7 @@ public class PumpTooltipProvider extends InsightsTooltipProvider
 		var speed = Math.abs(pump.getSpeed());
 		var rate = Math.floor(speed * 0.5 * SharedConstants.TICKS_PER_SECOND);
 
-		var rateComponent = new UnitBuilder()
-				.ofUnit(UnitBuilder.UnitType.MILLIBUCKETS)
-				.forValue(rate)
+		var rateComponent = UnitBuilder.of(rate, UnitBuilder.UnitType.MILLIBUCKETS)
 				.component()
 				.withStyle(ChatFormatting.BLUE);
 

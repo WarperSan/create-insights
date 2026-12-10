@@ -4,8 +4,6 @@ import com.simibubi.create.foundation.utility.CreateLang;
 import net.createmod.catnip.lang.LangBuilder;
 import net.minecraft.network.chat.MutableComponent;
 
-import javax.annotation.Nullable;
-
 /**
  * Builder used to convert a number into a readable format
  */
@@ -28,31 +26,21 @@ public class UnitBuilder
 		HOURS,
 	}
 
-	private @Nullable UnitType unit;
-	private double value;
+	private final UnitType unit;
+	private final Number value;
 
-	public UnitBuilder()
-	{
-		this.unit = null;
-		this.value = 0;
-	}
-
-	/**
-	 * Sets the unit type to the given type
-	 */
-	public UnitBuilder ofUnit(UnitType unit)
+	private UnitBuilder(Number value, UnitType unit)
 	{
 		this.unit = unit;
-		return this;
+		this.value = value;
 	}
 
 	/**
-	 * Sets the value to the given value
+	 * Creates a new builder with the given unit
 	 */
-	public UnitBuilder forValue(double value)
+	public static UnitBuilder of(Number value, UnitType unit)
 	{
-		this.value = value;
-		return this;
+		return new UnitBuilder(value, unit);
 	}
 
 	/**
@@ -80,31 +68,17 @@ public class UnitBuilder
 	}
 
 	/**
-	 * Gets the display unit of the given type for the given value 
-	 */
-	private static MutableComponent getUnitComponent(UnitType type, double value)
-	{
-		var unitComponent = getUnitComponent(type);
-
-		var builder = new InsightsBuilder();
-
-		builder.number(value);
-		builder.add(unitComponent);
-
-		return builder.component();
-	}
-
-	/**
 	 * Creates a component with the gathered information
 	 */
 	public MutableComponent component()
 	{
-		if (this.unit == null)
-			throw new IllegalStateException("No unit was specified to builder");
+		var unitComponent = getUnitComponent(unit);
 
-		return getUnitComponent(
-				this.unit,
-				this.value
-		);
+		var builder = new InsightsBuilder();
+
+		builder.number(value.doubleValue());
+		builder.add(unitComponent);
+
+		return builder.component();
 	}
 }

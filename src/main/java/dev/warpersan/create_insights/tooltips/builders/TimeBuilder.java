@@ -67,9 +67,7 @@ public class TimeBuilder
 
 			if (hours > 0)
 			{
-				var builder = new UnitBuilder()
-						.ofUnit(UnitBuilder.UnitType.HOURS)
-						.forValue(hours);
+				var builder = UnitBuilder.of(hours, UnitBuilder.UnitType.HOURS);
 
 				components.add(builder.component());
 			}
@@ -82,9 +80,7 @@ public class TimeBuilder
 
 			if (minutes > 0)
 			{
-				var builder = new UnitBuilder()
-						.ofUnit(UnitBuilder.UnitType.MINUTES)
-						.forValue(minutes);
+				var builder = UnitBuilder.of(minutes, UnitBuilder.UnitType.MINUTES);
 
 				components.add(builder.component());
 			}
@@ -97,9 +93,7 @@ public class TimeBuilder
 
 			if (seconds > 0)
 			{
-				var builder = new UnitBuilder()
-						.ofUnit(UnitBuilder.UnitType.SECONDS)
-						.forValue(seconds);
+				var builder = UnitBuilder.of(seconds, UnitBuilder.UnitType.SECONDS);
 
 				components.add(builder.component());
 			}
@@ -108,12 +102,12 @@ public class TimeBuilder
 		// Fallback if too small
 		if (totalTicks < SharedConstants.TICKS_PER_SECOND)
 		{
-			UnitBuilder builder = new UnitBuilder();
+			UnitBuilder builder;
 
 			if (scale.contains(TimeScale.TICKS))
-				builder.ofUnit(UnitBuilder.UnitType.TICKS).forValue(totalTicks);
+				builder = UnitBuilder.of(totalTicks, UnitBuilder.UnitType.TICKS);
 			else
-				builder.ofUnit(UnitBuilder.UnitType.SECONDS).forValue(0);
+				builder = UnitBuilder.of(0, UnitBuilder.UnitType.SECONDS);
 
 			components.add(builder.component());
 		}
