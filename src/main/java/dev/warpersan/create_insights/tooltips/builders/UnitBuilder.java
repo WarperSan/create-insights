@@ -7,7 +7,7 @@ import net.minecraft.network.chat.MutableComponent;
 /**
  * Builder used to convert a number into a readable format
  */
-public class UnitBuilder
+public final class UnitBuilder
 {
 	/**
 	 * Enum used to define the unit of the number
