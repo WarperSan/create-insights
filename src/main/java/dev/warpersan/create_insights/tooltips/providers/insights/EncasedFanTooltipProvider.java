@@ -58,9 +58,12 @@ public class EncasedFanTooltipProvider extends InsightsTooltipProvider
 
 		new InsightsBuilder()
 				.translate(isPushing ? "tooltip.fan.push" : "tooltip.fan.pull")
+				.style(ChatFormatting.GRAY)
+				.addTo(tooltip);
+
+		new InsightsBuilder()
 				.space()
 				.add(distanceComponent)
-				.style(ChatFormatting.GRAY)
 				.addTo(tooltip);
 	}
 }
