@@ -6,6 +6,7 @@ import dev.warpersan.create_insights.api.WorldContext;
 import dev.warpersan.create_insights.tooltips.builders.InsightsBuilder;
 import dev.warpersan.create_insights.tooltips.providers.InsightsTooltipProvider;
 import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 
 import java.util.List;
@@ -39,18 +40,24 @@ public class BrassTunnelTooltipProvider extends InsightsTooltipProvider
 		if (!(rawValue instanceof BrassTunnelBlockEntity.SelectionMode value))
 			return;
 
-		var headerBuilder = new InsightsBuilder()
-				.translate("tooltip.usage")
-				.header();
+		// Add space after BrassTunnelBlockEntity
+		if (!tooltip.isEmpty())
+			tooltip.add(CommonComponents.EMPTY);
 
-		headerBuilder.addTo(tooltip);
+		var modeComponent = new InsightsBuilder()
+				.translatable(value.getTranslationKey())
+				.style(ChatFormatting.GOLD)
+				.component();
 
-		var builder = new InsightsBuilder();
+		new InsightsBuilder()
+				.translate("tooltip.tunnel.settings")
+				.addTo(tooltip);
 
-		builder.translate("tooltip.usage.distribution");
-		builder.space();
-		builder.translatable(ChatFormatting.GOLD, value.getTranslationKey());
-		builder.style(ChatFormatting.DARK_GRAY);
-		builder.indentInto(tooltip);
+		new InsightsBuilder()
+				.translate("tooltip.tunnel.mode")
+				.space()
+				.add(modeComponent)
+				.style(ChatFormatting.GRAY)
+				.addTo(tooltip);
 	}
 }

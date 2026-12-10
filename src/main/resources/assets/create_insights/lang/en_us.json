@@ -29,5 +29,9 @@
 	"create_insights.tooltip.usage.durability": "Durability:",
 	"create_insights.tooltip.usage.distribution": "Distribution:",
 	"create_insights.tooltip.pump.flow": "Volumetric Flow:",
-	"create_insights.tooltip.pump.rate": "Rate:"
+	"create_insights.tooltip.pump.rate": "Rate:",
+	"create_insights.tooltip.tunnel.settings": "Settings:",
+	"create_insights.tooltip.tunnel.mode": "Mode:",
+	"create_insights.tooltip.arm.settings": "Settings:",
+	"create_insights.tooltip.arm.mode": "Mode:"
 }
