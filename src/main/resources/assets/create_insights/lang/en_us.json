@@ -19,7 +19,7 @@
 	"create_insights.tooltip.timing.disabled": "Disabled while powered",
 	"create_insights.tooltip.timing.pulse": "Pulse in",
 	"create_insights.tooltip.timing.stop": "Stop in",
-	"create_insights.gui.goggles.depot.contents": "Depot Contents:",
+	"create_insights.tooltip.depot.contents": "Depot Contents:",
 	"create_insights.tooltip.usage": "Usage:",
 	"create_insights.tooltip.usage.durability": "Durability:",
 	"create_insights.tooltip.usage.distribution": "Distribution:",

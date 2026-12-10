@@ -29,7 +29,7 @@ public class DepotTooltipProvider extends InsightsTooltipProvider
 			return;
 
 		new InsightsBuilder()
-				.translate("gui.goggles.depot.contents")
+				.translate("tooltip.depot.contents")
 				.addTo(tooltip);
 
 		for (int i = 0; i < behavior.itemHandler.getSlots(); i++)
