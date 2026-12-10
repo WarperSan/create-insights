@@ -9,6 +9,7 @@ import dev.warpersan.create_insights.helpers.StructureHelper;
 import dev.warpersan.create_insights.tooltips.builders.InsightsBuilder;
 import dev.warpersan.create_insights.tooltips.builders.ProgressBarBuilder;
 import dev.warpersan.create_insights.tooltips.providers.InsightsTooltipProvider;
+import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.neoforged.neoforge.items.wrapper.RecipeWrapper;
@@ -58,14 +59,16 @@ public class CrushingWheelTooltipProvider extends InsightsTooltipProvider
 			);
 		}
 
+		// Add space after KineticBlockEntity
+		tooltip.add(CommonComponents.EMPTY);
+
 		var bar = ProgressBarBuilder.forRange(0, current, total)
 				.component();
 
-		var builder = new InsightsBuilder()
-				.translate("tooltip.progress")
-				.header();
+		new InsightsBuilder()
+				.translate("tooltip.crushing.information")
+				.addTo(tooltip);
 
-		builder.addTo(tooltip);
 		tooltip.add(bar);
 	}
 

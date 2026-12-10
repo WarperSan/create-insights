@@ -9,6 +9,7 @@ import dev.warpersan.create_insights.helpers.RecipeHelper;
 import dev.warpersan.create_insights.tooltips.builders.InsightsBuilder;
 import dev.warpersan.create_insights.tooltips.builders.ProgressBarBuilder;
 import dev.warpersan.create_insights.tooltips.providers.InsightsTooltipProvider;
+import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 
 import javax.annotation.Nullable;
@@ -48,14 +49,16 @@ public class MillstoneTooltipProvider extends InsightsTooltipProvider
 			);
 		}
 
+		// Add space after KineticBlockEntity
+		tooltip.add(CommonComponents.EMPTY);
+
 		var bar = ProgressBarBuilder.forRange(0, current, total)
 				.component();
 
-		var builder = new InsightsBuilder()
-				.translate("tooltip.progress")
-				.header();
+		new InsightsBuilder()
+				.translate("tooltip.millstone.information")
+				.addTo(tooltip);
 
-		builder.addTo(tooltip);
 		tooltip.add(bar);
 	}
 
