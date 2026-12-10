@@ -58,19 +58,15 @@ public class CrushingWheelTooltipProvider extends InsightsTooltipProvider
 			);
 		}
 
-		var percent = Math.clamp((double) current / total, 0.0, 1.0);
-
-		var barBuilder = new ProgressBarBuilder()
-				.ofLength(8)
-				.withPrecision(0)
-				.forPercentage(percent);
+		var bar = ProgressBarBuilder.forRange(0, current, total)
+				.component();
 
 		var builder = new InsightsBuilder()
 				.translate("tooltip.progress")
 				.header();
 
 		builder.addTo(tooltip);
-		tooltip.add(barBuilder.component());
+		tooltip.add(bar);
 	}
 
 	@Nullable
