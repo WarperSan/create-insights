@@ -21,24 +21,38 @@ public class PulseRepeaterTooltipProvider extends BrassDiodeTooltipProvider
 		if (!(blockEntity instanceof PulseRepeaterBlockEntity pulseRepeater))
 			return;
 
-		var time = getMaxTime(pulseRepeater);
+		var maxTime = getMaxTime(pulseRepeater);
 
-		if (time == null)
+		if (maxTime == null)
 			return;
 
 		var percent = 1 - pulseRepeater.getProgress();
 
-		var headerBuilder = new InsightsBuilder()
-				.translate("tooltip.timing")
-				.header();
+		new InsightsBuilder()
+				.translate("tooltip.repeater.information")
+				.addTo(tooltip);
 
-		headerBuilder.addTo(tooltip);
+		Component timeComponent;
 
-		var timeDisplay = getTimeDisplay(time, percent);
+		if (percent <= 0.0 || percent >= 1.0)
+		{
+			timeComponent = new InsightsBuilder()
+					.translate("tooltip.repeater.wait")
+					.component();
+		} else
+			timeComponent = getTimeDisplay(maxTime, percent);
 
-		var builder = new InsightsBuilder();
-		builder.add(timeDisplay);
-		builder.indentInto(tooltip);
+		var time = new InsightsBuilder()
+				.add(timeComponent)
+				.style(ChatFormatting.DARK_GRAY)
+				.component();
+
+		new InsightsBuilder()
+				.translate("tooltip.repeater.pulse")
+				.space()
+				.add(time)
+				.style(ChatFormatting.GRAY)
+				.addTo(tooltip);
 	}
 
 	/**
@@ -46,16 +60,6 @@ public class PulseRepeaterTooltipProvider extends BrassDiodeTooltipProvider
 	 */
 	private static Component getTimeDisplay(int ticks, float progress)
 	{
-		if (progress == 0.0 || progress == 1.0)
-		{
-			var waitBuilder = new InsightsBuilder();
-
-			waitBuilder.translate("tooltip.timing.wait")
-					.style(ChatFormatting.DARK_GRAY);
-
-			return waitBuilder.component();
-		}
-
 		var currentTicks = (int) Math.floor(ticks * progress);
 
 		var timeBuilder = TimeBuilder.forTicks(
@@ -65,17 +69,13 @@ public class PulseRepeaterTooltipProvider extends BrassDiodeTooltipProvider
 				TimeBuilder.TimeScale.TICKS
 		);
 
-		var time = timeBuilder.component().withStyle(ChatFormatting.DARK_AQUA);
+		var time = timeBuilder.component()
+				.withStyle(ChatFormatting.AQUA);
 
-		var builder = new InsightsBuilder();
-
-		builder.translate("tooltip.timing.pulse")
-				.style(ChatFormatting.DARK_GRAY);
-
-		builder.space();
-
-		builder.add(time);
-
-		return builder.component();
+		return new InsightsBuilder()
+				.translate("tooltip.repeater.next")
+				.space()
+				.add(time)
+				.component();
 	}
 }

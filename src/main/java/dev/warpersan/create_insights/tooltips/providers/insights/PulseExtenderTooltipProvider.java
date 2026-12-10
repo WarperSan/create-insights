@@ -21,24 +21,38 @@ public class PulseExtenderTooltipProvider extends BrassDiodeTooltipProvider
 		if (!(blockEntity instanceof PulseExtenderBlockEntity pulseExtender))
 			return;
 
-		var time = getMaxTime(pulseExtender);
+		var maxTime = getMaxTime(pulseExtender);
 
-		if (time == null)
+		if (maxTime == null)
 			return;
 
 		var percent = pulseExtender.getProgress();
 
-		var headerBuilder = new InsightsBuilder()
-				.translate("tooltip.timing")
-				.header();
+		new InsightsBuilder()
+				.translate("tooltip.repeater.information")
+				.addTo(tooltip);
 
-		headerBuilder.addTo(tooltip);
+		Component timeComponent;
 
-		var timeDisplay = getTimeDisplay(time, percent);
+		if (percent <= 0.0)
+		{
+			timeComponent = new InsightsBuilder()
+					.translate("tooltip.extender.wait")
+					.component();
+		} else
+			timeComponent = getTimeDisplay(maxTime, percent);
 
-		var builder = new InsightsBuilder();
-		builder.add(timeDisplay);
-		builder.indentInto(tooltip);
+		var time = new InsightsBuilder()
+				.add(timeComponent)
+				.style(ChatFormatting.DARK_GRAY)
+				.component();
+
+		new InsightsBuilder()
+				.translate("tooltip.extender.signal")
+				.space()
+				.add(time)
+				.style(ChatFormatting.GRAY)
+				.addTo(tooltip);
 	}
 
 	/**
@@ -46,16 +60,6 @@ public class PulseExtenderTooltipProvider extends BrassDiodeTooltipProvider
 	 */
 	private static Component getTimeDisplay(int ticks, float progress)
 	{
-		if (progress == 0.0)
-		{
-			var waitBuilder = new InsightsBuilder();
-
-			waitBuilder.translate("tooltip.timing.wait")
-					.style(ChatFormatting.DARK_GRAY);
-
-			return waitBuilder.component();
-		}
-
 		var currentTicks = (int) Math.floor(ticks * progress);
 
 		var timeBuilder = TimeBuilder.forTicks(
@@ -65,17 +69,12 @@ public class PulseExtenderTooltipProvider extends BrassDiodeTooltipProvider
 				TimeBuilder.TimeScale.TICKS
 		);
 
-		var time = timeBuilder.component().withStyle(ChatFormatting.DARK_AQUA);
+		var time = timeBuilder.component().withStyle(ChatFormatting.AQUA);
 
-		var builder = new InsightsBuilder();
-
-		builder.translate("tooltip.timing.stop")
-				.style(ChatFormatting.DARK_GRAY);
-
-		builder.space();
-
-		builder.add(time);
-
-		return builder.component();
+		return new InsightsBuilder()
+				.translate("tooltip.extender.stop")
+				.space()
+				.add(time)
+				.component();
 	}
 }

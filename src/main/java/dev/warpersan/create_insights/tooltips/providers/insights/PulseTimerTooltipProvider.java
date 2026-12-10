@@ -22,35 +22,38 @@ public class PulseTimerTooltipProvider extends BrassDiodeTooltipProvider
 		if (!(blockEntity instanceof PulseTimerBlockEntity pulseTimer))
 			return;
 
-		var time = getMaxTime(pulseTimer);
+		var maxTime = getMaxTime(pulseTimer);
 
-		if (time == null)
+		if (maxTime == null)
 			return;
 
 		var percent = 1 - pulseTimer.getProgress();
 
-		var headerBuilder = new InsightsBuilder()
-				.translate("tooltip.timing")
-				.header();
+		new InsightsBuilder()
+				.translate("tooltip.repeater.information")
+				.addTo(tooltip);
 
-		headerBuilder.addTo(tooltip);
+		Component timeComponent;
 
 		if (pulseTimer.getBlockState().getValue(DiodeBlock.POWERED))
 		{
-			var disabledBuilder = new InsightsBuilder();
-
-			disabledBuilder.translate("tooltip.timing.disabled")
-					.style(ChatFormatting.DARK_GRAY);
-
-			disabledBuilder.indentInto(tooltip);
+			timeComponent = new InsightsBuilder()
+					.translate("tooltip.timer.disabled")
+					.component();
 		} else
-		{
-			var timeDisplay = getTimeDisplay(time, percent);
+			timeComponent = getTimeDisplay(maxTime, percent);
 
-			var builder = new InsightsBuilder();
-			builder.add(timeDisplay);
-			builder.indentInto(tooltip);
-		}
+		var time = new InsightsBuilder()
+				.add(timeComponent)
+				.style(ChatFormatting.DARK_GRAY)
+				.component();
+
+		new InsightsBuilder()
+				.translate("tooltip.timer.pulse")
+				.space()
+				.add(time)
+				.style(ChatFormatting.GRAY)
+				.addTo(tooltip);
 	}
 
 	/**
@@ -67,17 +70,12 @@ public class PulseTimerTooltipProvider extends BrassDiodeTooltipProvider
 				TimeBuilder.TimeScale.TICKS
 		);
 
-		var time = timeBuilder.component().withStyle(ChatFormatting.DARK_AQUA);
+		var time = timeBuilder.component().withStyle(ChatFormatting.AQUA);
 
-		var builder = new InsightsBuilder();
-
-		builder.translate("tooltip.timing.pulse")
-				.style(ChatFormatting.DARK_GRAY);
-
-		builder.space();
-
-		builder.add(time);
-
-		return builder.component();
+		return new InsightsBuilder()
+				.translate("tooltip.timer.next")
+				.space()
+				.add(time)
+				.component();
 	}
 }
