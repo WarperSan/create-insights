@@ -9,6 +9,7 @@ import dev.warpersan.create_insights.tooltips.builders.TimeBuilder;
 import dev.warpersan.create_insights.tooltips.providers.InsightsTooltipProvider;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 
 import java.util.List;
 
@@ -42,11 +43,9 @@ public class BlazeBurnerTooltipProvider extends InsightsTooltipProvider
 		var isCreative = blazeBurner.isCreative();
 		var heatLevel = blazeBurner.getHeatLevelFromBlock();
 
-		var headerBuilder = new InsightsBuilder()
-				.translate("tooltip.heating")
-				.header();
-
-		headerBuilder.addTo(tooltip);
+		new InsightsBuilder()
+				.translate("tooltip.blaze.heating")
+				.addTo(tooltip);
 
 		var fuelTypeDisplay = getFuelTypeDisplay(
 				fuelType,
@@ -55,11 +54,19 @@ public class BlazeBurnerTooltipProvider extends InsightsTooltipProvider
 		);
 		var timeDisplay = getTimeDisplay(time, isCreative);
 
-		var builder = new InsightsBuilder();
-		builder.add(fuelTypeDisplay);
-		builder.space();
-		builder.add(timeDisplay);
-		builder.indentInto(tooltip);
+		new InsightsBuilder()
+				.translate("tooltip.blaze.stage")
+				.space()
+				.add(fuelTypeDisplay)
+				.style(ChatFormatting.GRAY)
+				.addTo(tooltip);
+
+		new InsightsBuilder()
+				.translate("tooltip.blaze.time.remaining")
+				.space()
+				.add(timeDisplay)
+				.style(ChatFormatting.GRAY)
+				.addTo(tooltip);
 	}
 
 	/**
@@ -82,27 +89,27 @@ public class BlazeBurnerTooltipProvider extends InsightsTooltipProvider
 				if (isCreative)
 				{
 					if (heatLevel == BlazeBurnerBlock.HeatLevel.SEETHING)
-						langKey = "tooltip.heating.high";
+						langKey = "tooltip.blaze.stage.high";
 					else if (heatLevel == BlazeBurnerBlock.HeatLevel.KINDLED)
-						langKey = "tooltip.heating.medium";
+						langKey = "tooltip.blaze.stage.medium";
 					else
-						langKey = "tooltip.heating.low";
+						langKey = "tooltip.blaze.stage.low";
 
 					textColor = ChatFormatting.DARK_PURPLE;
 				} else
 				{
-					langKey = "tooltip.heating.low";
+					langKey = "tooltip.blaze.stage.low";
 					textColor = ChatFormatting.DARK_GRAY;
 				}
 			}
 			case NORMAL ->
 			{
-				langKey = "tooltip.heating.medium";
+				langKey = "tooltip.blaze.stage.medium";
 				textColor = ChatFormatting.DARK_RED;
 			}
 			case SPECIAL ->
 			{
-				langKey = "tooltip.heating.high";
+				langKey = "tooltip.blaze.stage.high";
 				textColor = ChatFormatting.DARK_AQUA;
 			}
 		}
@@ -118,18 +125,22 @@ public class BlazeBurnerTooltipProvider extends InsightsTooltipProvider
 	 */
 	private static Component getTimeDisplay(int ticks, boolean isCreative)
 	{
-		if (isCreative)
+		MutableComponent component;
+
+		if (!isCreative)
+		{
+			var timeBuilder = new TimeBuilder()
+					.addScale(TimeBuilder.TimeScale.MINUTES)
+					.addScale(TimeBuilder.TimeScale.SECONDS)
+					.forTicks(ticks);
+
+			component = timeBuilder.component();
+		} else
 		{
 			//noinspection UnnecessaryUnicodeEscape
-			return Component.literal("\u221E");
+			component = Component.literal("\u221E");
 		}
 
-		var timeBuilder = new TimeBuilder()
-				.addScale(TimeBuilder.TimeScale.HOURS)
-				.addScale(TimeBuilder.TimeScale.MINUTES)
-				.addScale(TimeBuilder.TimeScale.SECONDS)
-				.forTicks(ticks);
-
-		return timeBuilder.component();
+		return component.withStyle(ChatFormatting.AQUA);
 	}
 }
