@@ -2,14 +2,12 @@ package dev.warpersan.create_insights.events.client;
 
 import dev.warpersan.create_insights.CreateInsights;
 import dev.warpersan.create_insights.api.TooltipCollector;
-import dev.warpersan.create_insights.api.interfaces.ITooltipProvider;
 import dev.warpersan.create_insights.overlays.goggles.GoggleOverlayRenderer;
 import dev.warpersan.create_insights.tooltips.providers.create.DisplayAssemblyExceptionsTooltipProvider;
 import dev.warpersan.create_insights.tooltips.providers.create.HaveGoggleInformationTooltipProvider;
 import dev.warpersan.create_insights.tooltips.providers.create.HaveHoveringInformationTooltipProvider;
 import dev.warpersan.create_insights.tooltips.providers.create.PistonExtensionPoleTooltipProvider;
 import dev.warpersan.create_insights.tooltips.providers.insights.*;
-import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -17,8 +15,6 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
-
-import java.util.List;
 
 /**
  * Events ran on the client side related to the modding framework
@@ -40,24 +36,24 @@ public final class ClientModEvents
 	private static void onClientSetup(FMLClientSetupEvent event)
 	{
 		// Create
-		TooltipCollector.addProvider(HaveGoggleInformationTooltipProvider::new);
-		TooltipCollector.addProvider(HaveHoveringInformationTooltipProvider::new);
-		TooltipCollector.addProvider(DisplayAssemblyExceptionsTooltipProvider::new);
-		TooltipCollector.addProvider(PistonExtensionPoleTooltipProvider::new);
+		TooltipCollector.addProvider(HaveGoggleInformationTooltipProvider.class);
+		TooltipCollector.addProvider(HaveHoveringInformationTooltipProvider.class);
+		TooltipCollector.addProvider(DisplayAssemblyExceptionsTooltipProvider.class);
+		TooltipCollector.addProvider(PistonExtensionPoleTooltipProvider.class);
 
 		// Custom
-		TooltipCollector.addProvider(BlazeBurnerTooltipProvider::new);
-		TooltipCollector.addProvider(CrushingWheelTooltipProvider::new);
-		TooltipCollector.addProvider(DepotTooltipProvider::new);
-		TooltipCollector.addProvider(EncasedFanTooltipProvider::new);
-		TooltipCollector.addProvider(MillstoneTooltipProvider::new);
-		TooltipCollector.addProvider(PulseExtenderTooltipProvider::new);
-		TooltipCollector.addProvider(PulseTimerTooltipProvider::new);
-		TooltipCollector.addProvider(PulseRepeaterTooltipProvider::new);
-		TooltipCollector.addProvider(DeployerTooltipProvider::new);
-		TooltipCollector.addProvider(PumpTooltipProvider::new);
-		TooltipCollector.addProvider(BrassTunnelTooltipProvider::new);
-		TooltipCollector.addProvider(MechanicalArmTooltipProvider::new);
+		TooltipCollector.addProvider(BlazeBurnerTooltipProvider.class);
+		TooltipCollector.addProvider(CrushingWheelTooltipProvider.class);
+		TooltipCollector.addProvider(DepotTooltipProvider.class);
+		TooltipCollector.addProvider(EncasedFanTooltipProvider.class);
+		TooltipCollector.addProvider(MillstoneTooltipProvider.class);
+		TooltipCollector.addProvider(PulseExtenderTooltipProvider.class);
+		TooltipCollector.addProvider(PulseTimerTooltipProvider.class);
+		TooltipCollector.addProvider(PulseRepeaterTooltipProvider.class);
+		TooltipCollector.addHookedProvider(DeployerTooltipProvider.class);
+		TooltipCollector.addProvider(PumpTooltipProvider.class);
+		TooltipCollector.addProvider(BrassTunnelTooltipProvider.class);
+		TooltipCollector.addProvider(MechanicalArmTooltipProvider.class);
 	}
 }
 

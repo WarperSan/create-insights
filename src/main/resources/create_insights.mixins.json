@@ -2,7 +2,8 @@
 	"package": "dev.warpersan.create_insights.mixin",
 	"mixins": [],
 	"client": [
-		"GoggleOverlayRendererMixin"
+		"GoggleOverlayRendererMixin",
+		"DeployerBlockEntityMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
