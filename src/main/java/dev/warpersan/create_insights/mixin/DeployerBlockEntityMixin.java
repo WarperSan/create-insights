@@ -19,7 +19,6 @@ public abstract class DeployerBlockEntityMixin
 			at = @At(
 					value = "INVOKE",
 					target = "Lcom/simibubi/create/content/kinetics/deployer/DeployerBlockEntity;calculateStressApplied()F",
-					shift = At.Shift.BEFORE,
 					remap = false
 			),
 			remap = false
