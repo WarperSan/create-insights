@@ -3,6 +3,9 @@ package dev.warpersan.create_insights.helpers.reflection;
 import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nullable;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.InvocationTargetException;
+import java.util.Arrays;
 
 /**
  * Class responsible to offer functions for reflection
@@ -62,6 +65,35 @@ public class ReflectionHelper
 
 			return getValue(value, subClassName, parts[1]);
 		} catch (IllegalAccessException e)
+		{
+			return null;
+		}
+	}
+
+	/**
+	 * Creates a new instance of the given class
+	 */
+	@Nullable
+	public static <T> T newInstance(@NotNull Class<T> clazz, Object... args)
+	{
+		Constructor<T> constructor;
+
+		try
+		{
+			var types = Arrays.stream(args)
+					.map(Object::getClass)
+					.toArray(Class<?>[]::new);
+
+			constructor = clazz.getConstructor(types);
+		} catch (NoSuchMethodException e)
+		{
+			return null;
+		}
+
+		try
+		{
+			return constructor.newInstance(args);
+		} catch (InstantiationException | IllegalAccessException | InvocationTargetException e)
 		{
 			return null;
 		}
