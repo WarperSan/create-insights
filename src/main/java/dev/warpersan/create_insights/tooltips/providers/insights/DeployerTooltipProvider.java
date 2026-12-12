@@ -59,7 +59,7 @@ public class DeployerTooltipProvider extends InsightsTooltipProvider
 				.divider()
 				.space()
 				.text(maxDamage)
-				.style(ChatFormatting.YELLOW)
+				.style(ChatFormatting.LIGHT_PURPLE)
 				.addTo(tooltip);
 	}
 }
