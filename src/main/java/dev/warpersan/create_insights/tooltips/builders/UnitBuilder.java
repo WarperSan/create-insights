@@ -1,7 +1,6 @@
 package dev.warpersan.create_insights.tooltips.builders;
 
 import com.simibubi.create.foundation.utility.CreateLang;
-import net.createmod.catnip.lang.LangBuilder;
 import net.minecraft.network.chat.MutableComponent;
 
 /**
@@ -16,14 +15,9 @@ public final class UnitBuilder
 	private enum UnitType
 	{
 		MILLIBUCKETS,
-		BUCKETS,
-		DEGREES,
-		RPM,
-		STRESS,
 		TICKS,
 		SECONDS,
 		MINUTES,
-		HOURS,
 	}
 
 	private final UnitType unit;
@@ -53,38 +47,6 @@ public final class UnitBuilder
 	}
 
 	/**
-	 * Creates a builder for displaying a value in buckets
-	 */
-	public static UnitBuilder buckets(Number value)
-	{
-		return of(value, UnitType.BUCKETS);
-	}
-
-	/**
-	 * Creates a builder for displaying a value in degrees
-	 */
-	public static UnitBuilder degrees(Number value)
-	{
-		return of(value, UnitType.DEGREES);
-	}
-
-	/**
-	 * Creates a builder for displaying a value in RPM
-	 */
-	public static UnitBuilder rpm(Number value)
-	{
-		return of(value, UnitType.RPM);
-	}
-
-	/**
-	 * Creates a builder for displaying a value in stress units
-	 */
-	public static UnitBuilder stress(Number value)
-	{
-		return of(value, UnitType.STRESS);
-	}
-
-	/**
 	 * Creates a builder for displaying a value in ticks
 	 */
 	public static UnitBuilder ticks(Number value)
@@ -109,14 +71,6 @@ public final class UnitBuilder
 	}
 
 	/**
-	 * Creates a builder for displaying a value in hours
-	 */
-	public static UnitBuilder hours(Number value)
-	{
-		return of(value, UnitType.HOURS);
-	}
-
-	/**
 	 * Gets the component for seconds
 	 */
 	public static MutableComponent secondsUnitComponent()
@@ -126,23 +80,13 @@ public final class UnitBuilder
 
 	private static MutableComponent getUnitComponent(UnitType type)
 	{
-		LangBuilder builder;
-
-		switch (type)
+		return switch (type)
 		{
-			case MILLIBUCKETS -> builder = CreateLang.translate("generic.unit.millibuckets");
-			case BUCKETS -> builder = CreateLang.translate("generic.unit.buckets");
-			case DEGREES -> builder = CreateLang.translate("generic.unit.degrees");
-			case RPM -> builder = CreateLang.translate("generic.unit.rpm");
-			case STRESS -> builder = CreateLang.translate("generic.unit.stress");
-			case TICKS -> builder = new InsightsBuilder().translate("tooltip.generic.unit.ticks");
-			case SECONDS -> builder = new InsightsBuilder().translate("tooltip.generic.unit.seconds");
-			case MINUTES -> builder = new InsightsBuilder().translate("tooltip.generic.unit.minutes");
-			case HOURS -> builder = new InsightsBuilder().translate("tooltip.generic.unit.hours");
-			default -> throw new IllegalStateException("Unexpected value: " + type);
-		}
-
-		return builder.component();
+			case MILLIBUCKETS -> CreateLang.translate("generic.unit.millibuckets").component();
+			case TICKS -> new InsightsBuilder().translate("tooltip.generic.unit.ticks").component();
+			case SECONDS -> new InsightsBuilder().translate("tooltip.generic.unit.seconds").component();
+			case MINUTES -> new InsightsBuilder().translate("tooltip.generic.unit.minutes").component();
+		};
 	}
 
 	/**
