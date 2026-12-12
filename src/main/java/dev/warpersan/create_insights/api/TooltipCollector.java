@@ -64,7 +64,7 @@ public final class TooltipCollector
 	{
 		var instance = ReflectionHelper.newInstance(clazz);
 
-		var hook = HOOKS.computeIfAbsent(clazz, c -> Component.literal("owo"));
+		var hook = HOOKS.computeIfAbsent(clazz, c -> Component.empty());
 
 		PROVIDERS.add(new Provider(instance, hook));
 	}
