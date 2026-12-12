@@ -9,33 +9,77 @@ import net.minecraft.network.chat.MutableComponent;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
+import java.util.Objects;
 
 /**
  * Builder responsible to provide helpful methods for tooltip creation
  */
-public class InsightsBuilder extends LangBuilder
+public final class InsightsBuilder
 {
+	private final LangBuilder builder;
+
 	public InsightsBuilder()
 	{
-		super(CreateInsights.MOD_ID);
-	}
-
-	/**
-	 * Styles the builder as a header
-	 */
-	public InsightsBuilder header()
-	{
-		this.style(ChatFormatting.GRAY);
-		return this;
+		builder = new LangBuilder(CreateInsights.MOD_ID);
 	}
 
 	/**
 	 * Appends a localized component
 	 */
-	@Override
-	public @NotNull InsightsBuilder translate(@NotNull String langKey, Object @NotNull ... args)
+	@NotNull
+	public InsightsBuilder translate(@NotNull String langKey, Object @NotNull ... args)
 	{
-		super.translate(langKey, args);
+		Objects.requireNonNull(langKey);
+		Objects.requireNonNull(args);
+
+		builder.translate(langKey, args);
+		return this;
+	}
+
+	/**
+	 * Appends a space
+	 */
+	@NotNull
+	public InsightsBuilder space()
+	{
+		builder.space();
+		return this;
+	}
+
+	/**
+	 * Appends a text component
+	 */
+	@NotNull
+	public InsightsBuilder text(@NotNull String text)
+	{
+		Objects.requireNonNull(text);
+
+		builder.text(text);
+		return this;
+	}
+
+	/**
+	 * Appends a number component
+	 */
+	@NotNull
+	public InsightsBuilder text(@NotNull Number number)
+	{
+		Objects.requireNonNull(number);
+
+		var content = LangNumberFormat.format(number.doubleValue());
+
+		return text(content);
+	}
+
+	/**
+	 * Appends a text component with a given format
+	 */
+	@NotNull
+	public InsightsBuilder text(ChatFormatting format, @NotNull String text)
+	{
+		Objects.requireNonNull(text);
+
+		builder.text(format, text);
 		return this;
 	}
 
@@ -81,14 +125,52 @@ public class InsightsBuilder extends LangBuilder
 	}
 
 	/**
-	 * Adds an indent to the builder
+	 * Sets the style of the component
 	 */
-	public void indentInto(List<? super MutableComponent> tooltip)
+	@NotNull
+	public InsightsBuilder style(ChatFormatting format)
 	{
-		var builder = new InsightsBuilder();
+		builder.style(format);
+		return this;
+	}
 
-		builder.space().add(this);
+	/**
+	 * Appends a component
+	 */
+	@NotNull
+	public InsightsBuilder add(Component component)
+	{
+		builder.add(component);
+		return this;
+	}
 
-		tooltip.add(builder.component());
+	/**
+	 * Adds a builder
+	 */
+	@NotNull
+	public InsightsBuilder add(InsightsBuilder builder)
+	{
+		var component = builder.component();
+
+		return add(component);
+	}
+
+	/**
+	 * Adds the component to the given components
+	 */
+	public void addTo(List<Component> components)
+	{
+		var component = this.component();
+
+		components.add(component);
+	}
+
+	/**
+	 * Builds the component
+	 */
+	@NotNull
+	public MutableComponent component()
+	{
+		return builder.component();
 	}
 }
