@@ -51,22 +51,15 @@ public class DeployerTooltipProvider extends InsightsTooltipProvider
 
 		var remainingDurability = maxDamage - currentDamageValue;
 
-		var headerBuilder = new InsightsBuilder()
-				.translate("tooltip.usage")
-				.header();
-
-		headerBuilder.addTo(tooltip);
-
-		var builder = new InsightsBuilder();
-
-		builder.translate("tooltip.usage.durability");
-		builder.space();
-		builder.number(ChatFormatting.DARK_AQUA, remainingDurability);
-		builder.space();
-		builder.divider();
-		builder.space();
-		builder.text(maxDamage.toString());
-		builder.style(ChatFormatting.DARK_GRAY);
-		builder.indentInto(tooltip);
+		new InsightsBuilder()
+				.translate("tooltip.deployer.durability")
+				.space()
+				.text(remainingDurability)
+				.space()
+				.divider()
+				.space()
+				.text(maxDamage)
+				.style(ChatFormatting.YELLOW)
+				.addTo(tooltip);
 	}
 }
