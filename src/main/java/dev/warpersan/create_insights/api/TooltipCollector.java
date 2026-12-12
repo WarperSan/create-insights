@@ -99,6 +99,11 @@ public final class TooltipCollector
 
 		for (var provider : hookedProviders)
 		{
+			var subComponents = provider.components(context);
+
+			if (subComponents.isEmpty())
+				continue;
+
 			var index = provider.findHook(components);
 
 			if (index == -1)
@@ -109,8 +114,6 @@ public final class TooltipCollector
 				);
 				continue;
 			}
-
-			var subComponents = provider.components(context);
 
 			components.addAll(index, subComponents);
 			components.remove(index + subComponents.size());
