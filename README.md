@@ -11,9 +11,10 @@ A [Create](https://github.com/Creators-of-Create/Create) mod add-on adding more 
 
 ![Demonstration of Blaze Burner Heating](https://raw.githubusercontent.com/WarperSan/create-insights/refs/heads/main/assets/blaze-burner-heating.png)
 
-## Features
+## Tooltips Added
 
-This mod adds a bunch of tooltips to help players understand their machines better:
+This mod adds a bunch of new tooltips to help players better understand their machine.
+
 - Progress bar for **Millstone** and **Crushing Wheel**
 - Remaining Heat Time for **Blaze Burner**
 - Push Distance for **Encased Fan**
