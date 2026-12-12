@@ -2,7 +2,7 @@ package dev.warpersan.create_insights.tooltips.providers;
 
 import dev.warpersan.create_insights.api.WorldContext;
 import dev.warpersan.create_insights.api.interfaces.ITooltipProvider;
-import dev.warpersan.create_insights.tooltips.builders.InsightsBuilder;
+import net.createmod.catnip.lang.LangBuilder;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 
@@ -35,9 +35,9 @@ public abstract class InsightsTooltipProvider implements ITooltipProvider
 				continue;
 			}
 
-			var subBuilder = new InsightsBuilder().add(component);
-
-			subBuilder.forGoggles(tooltip);
+			new LangBuilder("")
+					.add(component)
+					.forGoggles(tooltip);
 		}
 
 		return tooltip;
