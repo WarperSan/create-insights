@@ -1,97 +1,92 @@
 package dev.warpersan.create_insights.tooltips.builders;
 
 import com.simibubi.create.foundation.utility.CreateLang;
-import net.createmod.catnip.lang.LangBuilder;
 import net.minecraft.network.chat.MutableComponent;
-
-import javax.annotation.Nullable;
 
 /**
  * Builder used to convert a number into a readable format
  */
-public class UnitBuilder
+public final class UnitBuilder
 {
 	/**
 	 * Enum used to define the unit of the number
 	 */
 	@SuppressWarnings("SpellCheckingInspection")
-	public enum UnitType
+	private enum UnitType
 	{
 		MILLIBUCKETS,
-		BUCKETS,
-		DEGREES,
-		RPM,
-		STRESS,
 		TICKS,
 		SECONDS,
 		MINUTES,
-		HOURS,
 	}
 
-	private @Nullable UnitType unit;
-	private double value;
+	private final UnitType unit;
+	private final Number value;
 
-	public UnitBuilder()
-	{
-		this.unit = null;
-		this.value = 0;
-	}
-
-	/**
-	 * Sets the unit type to the given type
-	 */
-	public UnitBuilder ofUnit(UnitType unit)
+	private UnitBuilder(Number value, UnitType unit)
 	{
 		this.unit = unit;
-		return this;
-	}
-
-	/**
-	 * Sets the value to the given value
-	 */
-	public UnitBuilder forValue(double value)
-	{
 		this.value = value;
-		return this;
 	}
 
 	/**
-	 * Gets the component related to the given unit
+	 * Creates a new builder with the given unit
 	 */
-	public static MutableComponent getUnitComponent(UnitType type)
+	private static UnitBuilder of(Number value, UnitType unit)
 	{
-		LangBuilder builder;
+		return new UnitBuilder(value, unit);
+	}
 
-		switch (type)
+	/**
+	 * Creates a builder for displaying a value in millibuckets
+	 */
+	@SuppressWarnings("SpellCheckingInspection")
+	public static UnitBuilder millibuckets(Number value)
+	{
+		return of(value, UnitType.MILLIBUCKETS);
+	}
+
+	/**
+	 * Creates a builder for displaying a value in ticks
+	 */
+	public static UnitBuilder ticks(Number value)
+	{
+		return of(value, UnitType.TICKS);
+	}
+
+	/**
+	 * Creates a builder for displaying a value in seconds
+	 */
+	public static UnitBuilder seconds(Number value)
+	{
+		return of(value, UnitType.SECONDS);
+	}
+
+	/**
+	 * Creates a builder for displaying a value in minutes
+	 */
+	public static UnitBuilder minutes(Number value)
+	{
+		return of(value, UnitType.MINUTES);
+	}
+
+	/**
+	 * Gets the component for seconds
+	 */
+	public static MutableComponent secondsUnitComponent()
+	{
+		return getUnitComponent(UnitType.SECONDS);
+	}
+
+	private static MutableComponent getUnitComponent(UnitType type)
+	{
+		return switch (type)
 		{
-			case MILLIBUCKETS -> builder = CreateLang.translate("generic.unit.millibuckets");
-			case BUCKETS -> builder = CreateLang.translate("generic.unit.buckets");
-			case DEGREES -> builder = CreateLang.translate("generic.unit.degrees");
-			case RPM -> builder = CreateLang.translate("generic.unit.rpm");
-			case STRESS -> builder = CreateLang.translate("generic.unit.stress");
-			case TICKS -> builder = new InsightsBuilder().translate("tooltip.generic.unit.ticks");
-			case SECONDS -> builder = new InsightsBuilder().translate("tooltip.generic.unit.seconds");
-			case MINUTES -> builder = new InsightsBuilder().translate("tooltip.generic.unit.minutes");
-			case HOURS -> builder = new InsightsBuilder().translate("tooltip.generic.unit.hours");
-			default -> throw new IllegalStateException("Unexpected value: " + type);
-		}
-
-		return builder.component();
-	}
-
-	/**
-	 * Gets the display unit of the given type for the given value 
-	 */
-	private static MutableComponent getUnitComponent(UnitType type, double value)
-	{
-		var unitComponent = getUnitComponent(type);
-
-		var builder = new InsightsBuilder();
-
-		builder.number(value);
-		builder.add(unitComponent);
-
-		return builder.component();
+			case MILLIBUCKETS -> CreateLang.translate("generic.unit.millibuckets").component();
+			case TICKS -> new InsightsBuilder().translate("tooltip.generic.unit.ticks").component();
+			case SECONDS -> new InsightsBuilder().translate("tooltip.generic.unit.seconds").component();
+			case MINUTES -> new InsightsBuilder().translate("tooltip.generic.unit.minutes").component();
+		};
 	}
 
 	/**
@@ -99,12 +94,13 @@ public class UnitBuilder
 	 */
 	public MutableComponent component()
 	{
-		if (this.unit == null)
-			throw new IllegalStateException("No unit was specified to builder");
+		var unitComponent = getUnitComponent(unit);
 
-		return getUnitComponent(
-				this.unit,
-				this.value
-		);
+		var builder = new InsightsBuilder();
+
+		builder.number(value.doubleValue());
+		builder.add(unitComponent);
+
+		return builder.component();
 	}
 }

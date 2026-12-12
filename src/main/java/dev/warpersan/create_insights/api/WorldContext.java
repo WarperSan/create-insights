@@ -8,9 +8,9 @@ import net.minecraft.world.level.Level;
 import javax.annotation.Nullable;
 
 /**
- * Context related to the tooltip collecting
+ * Class holding information related to the world requesting the tooltip
  */
-public record TooltipContext(Level level, Player player, BlockPos pos)
+public record WorldContext(Level level, Player player, BlockPos pos)
 {
 	/**
 	 * Gets the level

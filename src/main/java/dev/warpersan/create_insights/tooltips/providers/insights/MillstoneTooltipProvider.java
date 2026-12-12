@@ -4,11 +4,12 @@ import com.simibubi.create.AllRecipeTypes;
 import com.simibubi.create.content.kinetics.millstone.MillingRecipe;
 import com.simibubi.create.content.kinetics.millstone.MillstoneBlockEntity;
 import dev.warpersan.create_insights.CreateInsights;
-import dev.warpersan.create_insights.api.TooltipContext;
+import dev.warpersan.create_insights.api.WorldContext;
 import dev.warpersan.create_insights.helpers.RecipeHelper;
 import dev.warpersan.create_insights.tooltips.builders.InsightsBuilder;
 import dev.warpersan.create_insights.tooltips.builders.ProgressBarBuilder;
 import dev.warpersan.create_insights.tooltips.providers.InsightsTooltipProvider;
+import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 
 import javax.annotation.Nullable;
@@ -20,7 +21,7 @@ import java.util.List;
 public class MillstoneTooltipProvider extends InsightsTooltipProvider
 {
 	@Override
-	protected void onProvide(TooltipContext context, List<Component> tooltip)
+	protected void onProvide(WorldContext context, List<Component> tooltip)
 	{
 		var millstone = context.getBlockEntity(MillstoneBlockEntity.class);
 
@@ -48,19 +49,17 @@ public class MillstoneTooltipProvider extends InsightsTooltipProvider
 			);
 		}
 
-		var percent = Math.clamp((double) current / total, 0.0, 1.0);
+		// Add space after KineticBlockEntity
+		tooltip.add(CommonComponents.EMPTY);
 
-		var barBuilder = new ProgressBarBuilder()
-				.ofLength(8)
-				.withPrecision(0)
-				.forPercentage(percent);
+		var bar = ProgressBarBuilder.forRange(0, current, total)
+				.component();
 
-		var builder = new InsightsBuilder()
-				.translate("tooltip.progress")
-				.header();
+		new InsightsBuilder()
+				.translate("tooltip.millstone.information")
+				.addTo(tooltip);
 
-		builder.addTo(tooltip);
-		tooltip.add(barBuilder.component());
+		tooltip.add(bar);
 	}
 
 	@Nullable

@@ -1,89 +1,55 @@
 package dev.warpersan.create_insights.tooltips.builders;
 
-import com.simibubi.create.foundation.item.TooltipHelper;
-import com.simibubi.create.foundation.utility.CreateLang;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.MutableComponent;
 
 /**
  * Builder used to convert a percentage into a progress bar
  */
-public class ProgressBarBuilder
+public final class ProgressBarBuilder
 {
-	private int length;
-	private double percentage;
-	private int precision;
+	private final int length;
+	private final double percentage;
+	private final int precision;
 
-	public ProgressBarBuilder()
+	private ProgressBarBuilder(int length, double percentage, int precision)
 	{
-	}
-
-	/**
-	 * Sets the length of the progress bar
-	 */
-	public ProgressBarBuilder ofLength(int length)
-	{
-		if (length <= 0)
-			throw new IllegalArgumentException("Length must be at least one.");
-
 		this.length = length;
-		return this;
-	}
-
-	/**
-	 * Sets the percentage of the progress bar
-	 */
-	public ProgressBarBuilder forPercentage(double percentage)
-	{
-		if (percentage < 0.0 || percentage > 1.0)
-			throw new IllegalArgumentException("Percentage must be between 0 and 1.");
-
 		this.percentage = percentage;
-		return this;
-	}
-
-	/**
-	 * Sets the precision of the progress bar
-	 */
-	public ProgressBarBuilder withPrecision(int precision)
-	{
-		if (precision < 0)
-			throw new IllegalArgumentException("Precision cannot be less than zero.");
-
 		this.precision = precision;
-		return this;
 	}
 
 	/**
-	 * Gets the progress bar of the given length for the given percentage 
+	 * Creates a builder for the given range
 	 */
-	private static MutableComponent getProgressBar(int length, double percentage, int precision)
+	public static ProgressBarBuilder forRange(Number min, Number value, Number max)
 	{
-		var builder = new InsightsBuilder();
+		if (!Double.isFinite(min.doubleValue()) || !Double.isFinite(value.doubleValue()) || !Double.isFinite(max.doubleValue()))
+			throw new IllegalArgumentException("Range must be finite.");
 
-		var bar = TooltipHelper.makeProgressBar(
-				length,
-				(int) (length * percentage)
-		);
+		var minValue = min.doubleValue();
+		var maxValue = max.doubleValue();
 
-		var format = "%3." + precision + "f%%";
+		if (minValue >= maxValue)
+			throw new IllegalArgumentException("Minimum must be less than maximum.");
 
-		builder.add(CreateLang.text(bar));
-		builder.space();
-		builder.text(String.format(format, percentage * 100));
+		var currentValue = Math.clamp(value.doubleValue(), minValue, maxValue);
+		var percent = (currentValue - minValue) / (maxValue - minValue);
 
-		if (percentage <= 0.25)
-			builder.style(ChatFormatting.DARK_RED);
-		else if (percentage <= 0.50)
-			builder.style(ChatFormatting.RED);
-		else if (percentage <= 0.75)
-			builder.style(ChatFormatting.GOLD);
-		else if (percentage < 1)
-			builder.style(ChatFormatting.GREEN);
-		else
-			builder.style(ChatFormatting.DARK_GREEN);
+		return forPercentage(percent);
+	}
 
-		return builder.component();
+	/**
+	 * Creates a builder for the given percentage
+	 */
+	public static ProgressBarBuilder forPercentage(double percentage)
+	{
+		if (!Double.isFinite(percentage))
+			throw new IllegalArgumentException("Percentage must be finite.");
+
+		percentage = Math.clamp(percentage, 0.0, 1.0);
+
+		return new ProgressBarBuilder(8, percentage, 0);
 	}
 
 	/**
@@ -91,10 +57,30 @@ public class ProgressBarBuilder
 	 */
 	public MutableComponent component()
 	{
-		return getProgressBar(
-				this.length,
-				this.percentage,
-				this.precision
-		);
+		var filledLength = (int) (length * percentage);
+		var bar = new StringBuilder();
+
+		for (int i = 0; i < length; i++)
+			bar.append(i < filledLength ? '█' : '▒');
+
+		var format = "%3." + precision + "f%%";
+
+		var builder = new InsightsBuilder()
+				.text(bar.toString())
+				.space()
+				.text(String.format(format, percentage * 100));
+
+		if (percentage <= 0.25)
+			builder.style(ChatFormatting.DARK_RED);
+		else if (percentage <= 0.50)
+			builder.style(ChatFormatting.RED);
+		else if (percentage <= 0.75)
+			builder.style(ChatFormatting.GOLD);
+		else if (percentage < 1.0)
+			builder.style(ChatFormatting.GREEN);
+		else
+			builder.style(ChatFormatting.DARK_GREEN);
+
+		return builder.component();
 	}
 }

@@ -2,10 +2,10 @@ package dev.warpersan.create_insights.tooltips.providers.insights;
 
 import com.simibubi.create.content.logistics.depot.DepotBehaviour;
 import com.simibubi.create.content.logistics.depot.DepotBlockEntity;
-import dev.warpersan.create_insights.api.TooltipContext;
+import dev.warpersan.create_insights.api.WorldContext;
 import dev.warpersan.create_insights.tooltips.builders.InsightsBuilder;
-import dev.warpersan.create_insights.tooltips.builders.ItemListBuilder;
 import dev.warpersan.create_insights.tooltips.providers.InsightsTooltipProvider;
+import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 
 import java.util.List;
@@ -16,7 +16,7 @@ import java.util.List;
 public class DepotTooltipProvider extends InsightsTooltipProvider
 {
 	@Override
-	protected void onProvide(TooltipContext context, List<Component> tooltip)
+	protected void onProvide(WorldContext context, List<Component> tooltip)
 	{
 		var depot = context.getBlockEntity(DepotBlockEntity.class);
 
@@ -28,25 +28,33 @@ public class DepotTooltipProvider extends InsightsTooltipProvider
 		if (behavior == null)
 			return;
 
-		var itemListBuilder = new ItemListBuilder()
-				.addItemHandler(behavior.itemHandler);
+		new InsightsBuilder()
+				.translate("tooltip.depot.contents")
+				.addTo(tooltip);
 
-		if (!itemListBuilder.hasStack())
-			return;
-
-		var headerBuilder = new InsightsBuilder()
-				.translate("tooltip.content")
-				.header();
-
-		headerBuilder.addTo(tooltip);
-
-		for (var component : itemListBuilder.components())
+		for (int i = 0; i < behavior.itemHandler.getSlots(); i++)
 		{
-			var builder = new InsightsBuilder();
+			var stackInSlot = behavior.itemHandler.getStackInSlot(i);
 
-			builder.add(component);
+			if (stackInSlot.isEmpty())
+				continue;
 
-			builder.indentInto(tooltip);
+			var nameComponent = new InsightsBuilder()
+					.translatable(stackInSlot.getDescriptionId())
+					.style(ChatFormatting.GRAY)
+					.component();
+
+			var countComponent = new InsightsBuilder()
+					.text("x")
+					.text(String.valueOf(stackInSlot.getCount()))
+					.style(ChatFormatting.GREEN)
+					.component();
+
+			new InsightsBuilder()
+					.add(nameComponent)
+					.space()
+					.add(countComponent)
+					.addTo(tooltip);
 		}
 	}
 }

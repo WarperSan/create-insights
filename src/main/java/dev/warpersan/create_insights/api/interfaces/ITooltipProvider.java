@@ -1,6 +1,6 @@
 package dev.warpersan.create_insights.api.interfaces;
 
-import dev.warpersan.create_insights.api.TooltipContext;
+import dev.warpersan.create_insights.api.WorldContext;
 import net.minecraft.network.chat.Component;
 
 import java.util.List;
@@ -13,5 +13,5 @@ public interface ITooltipProvider
 	/**
 	 * Provides the tooltips depending on the given context
 	 */
-	List<Component> provide(TooltipContext context);
+	List<Component> provide(WorldContext context);
 }

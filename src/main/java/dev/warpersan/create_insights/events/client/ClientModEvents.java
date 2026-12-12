@@ -2,7 +2,6 @@ package dev.warpersan.create_insights.events.client;
 
 import dev.warpersan.create_insights.CreateInsights;
 import dev.warpersan.create_insights.api.TooltipCollector;
-import dev.warpersan.create_insights.api.registries.TooltipCategoryRegistry;
 import dev.warpersan.create_insights.overlays.goggles.GoggleOverlayRenderer;
 import dev.warpersan.create_insights.tooltips.providers.create.DisplayAssemblyExceptionsTooltipProvider;
 import dev.warpersan.create_insights.tooltips.providers.create.HaveGoggleInformationTooltipProvider;
@@ -16,7 +15,6 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
-import net.neoforged.neoforge.registries.NewRegistryEvent;
 
 /**
  * Events ran on the client side related to the modding framework
@@ -35,33 +33,27 @@ public final class ClientModEvents
 	}
 
 	@SubscribeEvent
-	private static void registerRegistries(NewRegistryEvent event)
-	{
-		event.register(TooltipCategoryRegistry.REGISTRY);
-	}
-
-	@SubscribeEvent
 	private static void onClientSetup(FMLClientSetupEvent event)
 	{
 		// Create
-		TooltipCollector.addProvider(TooltipCategoryRegistry.CREATE, HaveGoggleInformationTooltipProvider::new);
-		TooltipCollector.addProvider(TooltipCategoryRegistry.CREATE, HaveHoveringInformationTooltipProvider::new);
-		TooltipCollector.addProvider(TooltipCategoryRegistry.CREATE, DisplayAssemblyExceptionsTooltipProvider::new);
-		TooltipCollector.addProvider(TooltipCategoryRegistry.CREATE, PistonExtensionPoleTooltipProvider::new);
+		TooltipCollector.addProvider(HaveGoggleInformationTooltipProvider.class);
+		TooltipCollector.addProvider(HaveHoveringInformationTooltipProvider.class);
+		TooltipCollector.addProvider(DisplayAssemblyExceptionsTooltipProvider.class);
+		TooltipCollector.addProvider(PistonExtensionPoleTooltipProvider.class);
 
 		// Custom
-		TooltipCollector.addProvider(TooltipCategoryRegistry.INSIGHTS, BlazeBurnerTooltipProvider::new);
-		TooltipCollector.addProvider(TooltipCategoryRegistry.INSIGHTS, CrushingWheelTooltipProvider::new);
-		TooltipCollector.addProvider(TooltipCategoryRegistry.INSIGHTS, DepotTooltipProvider::new);
-		TooltipCollector.addProvider(TooltipCategoryRegistry.INSIGHTS, EncasedFanTooltipProvider::new);
-		TooltipCollector.addProvider(TooltipCategoryRegistry.INSIGHTS, MillstoneTooltipProvider::new);
-		TooltipCollector.addProvider(TooltipCategoryRegistry.INSIGHTS, PulseExtenderTooltipProvider::new);
-		TooltipCollector.addProvider(TooltipCategoryRegistry.INSIGHTS, PulseTimerTooltipProvider::new);
-		TooltipCollector.addProvider(TooltipCategoryRegistry.INSIGHTS, PulseRepeaterTooltipProvider::new);
-		TooltipCollector.addProvider(TooltipCategoryRegistry.INSIGHTS, DeployerTooltipProvider::new);
-		TooltipCollector.addProvider(TooltipCategoryRegistry.INSIGHTS, PumpTooltipProvider::new);
-		TooltipCollector.addProvider(TooltipCategoryRegistry.INSIGHTS, BrassTunnelTooltipProvider::new);
-		TooltipCollector.addProvider(TooltipCategoryRegistry.INSIGHTS, MechanicalArmTooltipProvider::new);
+		TooltipCollector.addProvider(BlazeBurnerTooltipProvider.class);
+		TooltipCollector.addProvider(CrushingWheelTooltipProvider.class);
+		TooltipCollector.addProvider(DepotTooltipProvider.class);
+		TooltipCollector.addProvider(EncasedFanTooltipProvider.class);
+		TooltipCollector.addProvider(MillstoneTooltipProvider.class);
+		TooltipCollector.addProvider(PulseExtenderTooltipProvider.class);
+		TooltipCollector.addProvider(PulseTimerTooltipProvider.class);
+		TooltipCollector.addProvider(PulseRepeaterTooltipProvider.class);
+		TooltipCollector.addHookedProvider(DeployerTooltipProvider.class);
+		TooltipCollector.addProvider(PumpTooltipProvider.class);
+		TooltipCollector.addProvider(BrassTunnelTooltipProvider.class);
+		TooltipCollector.addProvider(MechanicalArmTooltipProvider.class);
 	}
 }
 

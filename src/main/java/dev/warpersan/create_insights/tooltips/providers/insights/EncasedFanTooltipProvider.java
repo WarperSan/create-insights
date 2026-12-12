@@ -1,11 +1,14 @@
 package dev.warpersan.create_insights.tooltips.providers.insights;
 
 import com.simibubi.create.content.kinetics.fan.EncasedFanBlockEntity;
-import dev.warpersan.create_insights.api.TooltipContext;
+import dev.warpersan.create_insights.api.WorldContext;
 import dev.warpersan.create_insights.tooltips.builders.InsightsBuilder;
 import dev.warpersan.create_insights.tooltips.providers.InsightsTooltipProvider;
 import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
@@ -15,32 +18,49 @@ import java.util.List;
 public class EncasedFanTooltipProvider extends InsightsTooltipProvider
 {
 	@Override
-	protected void onProvide(TooltipContext context, List<Component> tooltip)
+	protected void onProvide(WorldContext context, List<Component> tooltip)
 	{
 		var encasedFan = context.getBlockEntity(EncasedFanBlockEntity.class);
 
 		if (encasedFan == null)
 			return;
 
-		var maxDistance = encasedFan.airCurrent.maxDistance;
+		@Nullable var direction = encasedFan.getAirFlowDirection();
 
-		var headerBuilder = new InsightsBuilder();
+		//noinspection ConstantValue
+		if (direction == null)
+			return;
 
-		headerBuilder.translate("tooltip.pushing")
-				.header();
+		// Add space after KineticBlockEntity
+		tooltip.add(CommonComponents.EMPTY);
 
-		headerBuilder.addTo(tooltip);
+		var facing = encasedFan.getBlockState().getValue(BlockStateProperties.FACING);
+		var isPushing = facing == direction;
 
-		var builder = new InsightsBuilder();
+		var maxDistance = encasedFan.getAirCurrent().maxDistance;
 
-		builder.translate("tooltip.pushing.distance")
+		new InsightsBuilder()
+				.translate("tooltip.fan.stats")
+				.addTo(tooltip);
+
+		var unitComponent = new InsightsBuilder()
+				.text(String.format("%.0f", maxDistance))
+				.style(ChatFormatting.AQUA)
+				.component();
+
+		var distanceComponent = new InsightsBuilder()
+				.translate(isPushing ? "tooltip.fan.push.distance" : "tooltip.fan.pull.distance")
+				.space()
+				.add(unitComponent)
+				.space()
+				.translate("tooltip.fan.distance.unit")
 				.style(ChatFormatting.DARK_GRAY);
 
-		builder.space();
-		builder.text(ChatFormatting.DARK_AQUA, String.format("%.2f", maxDistance));
-		builder.space();
-		builder.translate("tooltip.pushing.distance.unit");
-
-		builder.indentInto(tooltip);
+		new InsightsBuilder()
+				.translate(isPushing ? "tooltip.fan.push" : "tooltip.fan.pull")
+				.space()
+				.add(distanceComponent)
+				.style(ChatFormatting.GRAY)
+				.addTo(tooltip);
 	}
 }

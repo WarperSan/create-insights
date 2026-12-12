@@ -1,7 +1,7 @@
 package dev.warpersan.create_insights.tooltips.providers.create;
 
 import com.simibubi.create.content.contraptions.IDisplayAssemblyExceptions;
-import dev.warpersan.create_insights.api.TooltipContext;
+import dev.warpersan.create_insights.api.WorldContext;
 import dev.warpersan.create_insights.api.interfaces.ITooltipProvider;
 import net.minecraft.network.chat.Component;
 
@@ -14,7 +14,7 @@ import java.util.List;
 public class DisplayAssemblyExceptionsTooltipProvider implements ITooltipProvider
 {
 	@Override
-	public List<Component> provide(TooltipContext context)
+	public List<Component> provide(WorldContext context)
 	{
 		if (!context.isWearingGoggles())
 			return List.of();
