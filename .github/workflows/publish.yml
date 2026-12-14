@@ -61,9 +61,28 @@ jobs:
           
           echo "name=$MOD_NAME $MOD_VERSION for Minecraft $GAME_VERSION" >> $GITHUB_OUTPUT 
 
+      - name: Get Changelog
+        id: changelog
+        env:
+          VERSION: ${{ steps.version_name.outputs.name }}
+          FILE: CHANGELOG.md
+        run: |
+          BODY=$(grep -Pzo "<details>\s*<summary>$VERSION</summary>\s*\K[\S\s]+?(?=\s*</details>)" "$FILE"  | tr -d '\0')
+
+          if [[ -z "$BODY" ]]; then
+            echo "No body was found in $FILE for version $VERSION."
+          fi
+
+          {
+            echo "changelog<<EOF_CHANGELOG"
+            echo "$BODY"
+            echo "EOF_CHANGELOG"
+          } >> "$GITHUB_OUTPUT"
+
       - uses: Kira-NT/mc-publish@v3
         with:
           name: ${{ steps.version_name.outputs.name }}
+          changelog: ${{ steps.changelog.outputs.changelog }}
           modrinth-id: ${{ steps.modrinth.outputs.id }}
           modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
           curseforge-id: ${{ steps.curseforge.outputs.id }}

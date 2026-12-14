@@ -1,0 +1,69 @@
+# Changelog
+
+<details>
+<summary>v1.0.5</summary>
+
+# Changed
+
+- Tooltips are now embedded
+  - Removed the "Insights:" header
+  - Reworked how the information was displayed
+- Events now only register on the correct side
+- Reworked tooltips to use a more loose system
+- Shop Keepers no longer display the Blaze Burner tooltip
+
+# Added
+
+- Tooltips can now be inserted directly into an existing tooltip
+- Brass Tunnels now display their distribution mode
+- Mechanical Arms now display their distribution mode
+ 
+# Removed
+
+- Timers no longer displays hours. If a time goes beyond 60 minutes, it will display the time in minutes
+
+</details>
+
+<details>
+<summary>v1.0.4</summary>
+
+No changelog.
+
+</details>
+
+<details>
+<summary>v1.0.3</summary>
+
+No changelog.
+
+</details>
+
+<details>
+<summary>v1.0.2</summary>
+
+## Added
+
+- Added tooltip for `Depot` displaying the item held
+
+## Changed
+
+- Revamped the underlying tooltip system
+
+</details>
+
+<details>
+<summary>v1.0.1</summary>
+
+## Changed
+
+- Fixed icon in metadata
+- Fixed description in metadata
+
+</details>
+
+<details>
+<summary>v1.0.0</summary>
+
+The mod itself.
+
+</details>
