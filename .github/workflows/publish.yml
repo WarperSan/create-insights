@@ -64,15 +64,20 @@ jobs:
       - name: Get Changelog
         id: changelog
         env:
+          VERSION: ${{ steps.version_name.outputs.name }}
           FILE: CHANGELOG.md
-        run:
-          BODY=$(grep -Pzo "<details>\s*<summary>$VERSION</summary>\s*\K[\S\s]+?(?=\s*</details>)" $FILE)
+        run: |
+          BODY=$(grep -Pzo "<details>\s*<summary>$VERSION</summary>\s*\K[\S\s]+?(?=\s*</details>)" "$FILE"  | tr -d '\0')
 
           if [[ -z "$BODY" ]]; then
-            echo "No body was found in $FILE."
+            echo "No body was found in $FILE for version $VERSION."
           fi
 
-          echo "changelog=$BODY" >> $GITHUB_OUTPUT
+          {
+            echo "changelog<<EOF_CHANGELOG"
+            echo "$BODY"
+            echo "EOF_CHANGELOG"
+          } >> "$GITHUB_OUTPUT"
 
       - uses: Kira-NT/mc-publish@v3
         with:
