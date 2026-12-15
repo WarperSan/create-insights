@@ -65,9 +65,9 @@ public final class ItemStackBag
 	}
 
 	/**
-	 * Gets an iterator over the stacks
+	 * Gets all the stacks added
 	 */
-	public List<ItemStack> items()
+	public List<ItemStack> stacks()
 	{
 		return Collections.unmodifiableList(stacks);
 	}

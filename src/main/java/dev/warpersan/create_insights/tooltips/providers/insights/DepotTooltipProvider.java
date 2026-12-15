@@ -40,7 +40,7 @@ public class DepotTooltipProvider extends InsightsTooltipProvider
 				.translate("tooltip.depot.contents")
 				.addTo(tooltip);
 
-		for (var stack : bag.items())
+		for (var stack : bag.stacks())
 		{
 			var nameComponent = new InsightsBuilder()
 					.translatable(stack.getDescriptionId())
