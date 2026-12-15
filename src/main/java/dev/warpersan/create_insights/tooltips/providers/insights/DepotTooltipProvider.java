@@ -3,6 +3,7 @@ package dev.warpersan.create_insights.tooltips.providers.insights;
 import com.simibubi.create.content.logistics.depot.DepotBehaviour;
 import com.simibubi.create.content.logistics.depot.DepotBlockEntity;
 import dev.warpersan.create_insights.api.WorldContext;
+import dev.warpersan.create_insights.api.data.ItemStackBag;
 import dev.warpersan.create_insights.tooltips.builders.InsightsBuilder;
 import dev.warpersan.create_insights.tooltips.providers.InsightsTooltipProvider;
 import net.minecraft.ChatFormatting;
@@ -28,25 +29,27 @@ public class DepotTooltipProvider extends InsightsTooltipProvider
 		if (behavior == null)
 			return;
 
+		var bag = new ItemStackBag();
+
+		bag.addAll(behavior.itemHandler);
+
+		if (bag.isEmpty())
+			return;
+
 		new InsightsBuilder()
 				.translate("tooltip.depot.contents")
 				.addTo(tooltip);
 
-		for (int i = 0; i < behavior.itemHandler.getSlots(); i++)
+		for (var stack : bag.stacks())
 		{
-			var stackInSlot = behavior.itemHandler.getStackInSlot(i);
-
-			if (stackInSlot.isEmpty())
-				continue;
-
 			var nameComponent = new InsightsBuilder()
-					.translatable(stackInSlot.getDescriptionId())
+					.translatable(stack.getDescriptionId())
 					.style(ChatFormatting.GRAY)
 					.component();
 
 			var countComponent = new InsightsBuilder()
 					.text("x")
-					.text(String.valueOf(stackInSlot.getCount()))
+					.text(String.valueOf(stack.getCount()))
 					.style(ChatFormatting.GREEN)
 					.component();
 
