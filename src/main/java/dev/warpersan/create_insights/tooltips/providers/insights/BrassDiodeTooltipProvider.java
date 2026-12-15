@@ -2,6 +2,7 @@ package dev.warpersan.create_insights.tooltips.providers.insights;
 
 import com.simibubi.create.content.redstone.diodes.BrassDiodeBlockEntity;
 import dev.warpersan.create_insights.api.WorldContext;
+import dev.warpersan.create_insights.network.ServerField;
 import dev.warpersan.create_insights.network.cache.ClientDataCache;
 import dev.warpersan.create_insights.tooltips.providers.InsightsTooltipProvider;
 import net.minecraft.network.chat.Component;
@@ -42,8 +43,7 @@ public abstract class BrassDiodeTooltipProvider extends InsightsTooltipProvider
 	{
 		var maxTimeValue = ClientDataCache.getOrRequest(
 				blockEntity,
-				BrassDiodeBlockEntity.class,
-				"maxState.value"
+				ServerField.BRASS_DIODE_MAX_TIME_VALUE
 		);
 
 		if (maxTimeValue == null)

@@ -1,9 +1,9 @@
 package dev.warpersan.create_insights.network.payloads;
 
 import dev.warpersan.create_insights.CreateInsights;
+import dev.warpersan.create_insights.network.ServerField;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
@@ -12,8 +12,8 @@ import org.jetbrains.annotations.NotNull;
 /**
  * Data sent by the client to the server to request a server-side field
  */
-public record RequestDataPayload(ResourceLocation dimension, BlockPos pos, String className,
-                                 String fieldName) implements CustomPacketPayload
+public record RequestDataPayload(ResourceLocation dimension, BlockPos pos,
+                                 ServerField field) implements CustomPacketPayload
 {
 	public static final Type<RequestDataPayload> TYPE = new Type<>(
 			ResourceLocation.fromNamespaceAndPath(CreateInsights.MOD_ID, "request_data_payload")
@@ -22,8 +22,7 @@ public record RequestDataPayload(ResourceLocation dimension, BlockPos pos, Strin
 	public static final StreamCodec<FriendlyByteBuf, RequestDataPayload> CODEC = StreamCodec.composite(
 			ResourceLocation.STREAM_CODEC, RequestDataPayload::dimension,
 			BlockPos.STREAM_CODEC, RequestDataPayload::pos,
-			ByteBufCodecs.STRING_UTF8, RequestDataPayload::className,
-			ByteBufCodecs.STRING_UTF8, RequestDataPayload::fieldName,
+			ServerField.CODEC, RequestDataPayload::field,
 			RequestDataPayload::new
 	);
 

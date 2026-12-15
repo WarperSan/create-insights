@@ -1,6 +1,18 @@
 # Changelog
 
 <details>
+<summary>v1.1.0</summary>
+
+> [!IMPORTANT]
+> Due to changes in the network protocol, the mod **requires** both the server and the client to be *at least* on this version. Sequential updates will work with this version.
+
+# Changed
+
+- Reworked the network protocol to increase server security
+
+</details>
+
+<details>
 <summary>v1.0.5</summary>
 
 # Changed

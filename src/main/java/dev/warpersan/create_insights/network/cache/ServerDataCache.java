@@ -1,7 +1,6 @@
 package dev.warpersan.create_insights.network.cache;
 
 import dev.warpersan.create_insights.CreateInsights;
-import dev.warpersan.create_insights.helpers.reflection.ReflectionHelper;
 import dev.warpersan.create_insights.network.payloads.RequestDataPayload;
 import dev.warpersan.create_insights.network.payloads.ResponseDataPayload;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -46,7 +45,7 @@ public class ServerDataCache
 	private static CustomPacketPayload computeResponse(RequestDataPayload request, IPayloadContext context)
 	{
 		var pos = request.pos();
-		var fieldName = request.fieldName();
+		var field = request.field();
 
 		BlockEntity blockEntity;
 
@@ -70,16 +69,12 @@ public class ServerDataCache
 		if (blockEntityLevel == null)
 			return null;
 
-		var value = ReflectionHelper.getValue(
-				blockEntity,
-				request.className(),
-				fieldName
-		);
+		var value = field.getValue(blockEntity);
 
 		return new ResponseDataPayload(
 				blockEntityLevel.dimension().location(),
 				pos,
-				fieldName,
+				field,
 				String.valueOf(value)
 		);
 	}

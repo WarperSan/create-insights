@@ -14,7 +14,7 @@ public final class NetworkEvents
 	@SubscribeEvent
 	private static void registerPayloads(RegisterPayloadHandlersEvent event)
 	{
-		var registrar = event.registrar("1");
+		var registrar = event.registrar("2");
 
 		registrar.playToServer(
 				RequestDataPayload.TYPE,
