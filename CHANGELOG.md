@@ -9,6 +9,8 @@
 # Changed
 
 - Reworked the network protocol to increase server security
+- Depots no longer display their content if no item is held
+- Depots now display their content by item type
 
 </details>
 
