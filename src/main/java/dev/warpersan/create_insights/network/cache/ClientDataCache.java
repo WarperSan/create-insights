@@ -1,5 +1,6 @@
 package dev.warpersan.create_insights.network.cache;
 
+import dev.warpersan.create_insights.network.ServerField;
 import dev.warpersan.create_insights.network.payloads.RequestDataPayload;
 import dev.warpersan.create_insights.network.payloads.ResponseDataPayload;
 import net.minecraft.core.BlockPos;
@@ -75,18 +76,18 @@ public class ClientDataCache
 	/**
 	 * Computes the key of the given field at the given position
 	 */
-	private static String getKey(ResourceLocation dimension, BlockPos pos, String fieldName)
+	private static String getKey(ResourceLocation dimension, BlockPos pos, ServerField field)
 	{
-		return dimension + "#" + pos.asLong() + "#" + fieldName;
+		return dimension + "#" + pos.asLong() + "#" + field.id();
 	}
 
 	/**
 	 * Gets the entry of the given field at the given position
 	 */
 	@Nullable
-	private static CacheEntry get(ResourceLocation dimension, BlockPos pos, String fieldName)
+	private static CacheEntry get(ResourceLocation dimension, BlockPos pos, ServerField field)
 	{
-		var cacheKey = getKey(dimension, pos, fieldName);
+		var cacheKey = getKey(dimension, pos, field);
 
 		return CLIENT_CACHE.getOrDefault(cacheKey, null);
 	}
@@ -94,9 +95,9 @@ public class ClientDataCache
 	/**
 	 * Sets the given entry to the given field at the given position
 	 */
-	private static void set(ResourceLocation dimension, BlockPos pos, String fieldName, CacheEntry entry)
+	private static void set(ResourceLocation dimension, BlockPos pos, ServerField field, CacheEntry entry)
 	{
-		var cacheKey = getKey(dimension, pos, fieldName);
+		var cacheKey = getKey(dimension, pos, field);
 
 		CLIENT_CACHE.put(cacheKey, entry);
 	}
@@ -104,9 +105,9 @@ public class ClientDataCache
 	/**
 	 * Sets the given entry to the given field at the given position if no other entry is present
 	 */
-	private static void setIfAbsent(ResourceLocation dimension, BlockPos pos, String fieldName, CacheEntry entry)
+	private static void setIfAbsent(ResourceLocation dimension, BlockPos pos, ServerField field, CacheEntry entry)
 	{
-		var cacheKey = getKey(dimension, pos, fieldName);
+		var cacheKey = getKey(dimension, pos, field);
 
 		CLIENT_CACHE.putIfAbsent(cacheKey, entry);
 	}
@@ -117,8 +118,7 @@ public class ClientDataCache
 	@Nullable
 	public static String getOrRequest(
 			BlockEntity blockEntity,
-			Class<?> targetClass,
-			String fieldName
+			ServerField field
 	)
 	{
 		var level = blockEntity.getLevel();
@@ -131,8 +131,7 @@ public class ClientDataCache
 		return getOrRequest(
 				dimension.location(),
 				blockEntity.getBlockPos(),
-				targetClass,
-				fieldName
+				field
 		);
 	}
 
@@ -143,14 +142,13 @@ public class ClientDataCache
 	public static String getOrRequest(
 			ResourceLocation dimension,
 			BlockPos pos,
-			Class<?> targetClass,
-			String fieldName
+			ServerField field
 	)
 	{
-		var entry = get(dimension, pos, fieldName);
+		var entry = get(dimension, pos, field);
 
 		if (entry == null || !entry.isUpToDate())
-			request(dimension, pos, targetClass, fieldName);
+			request(dimension, pos, field);
 
 		if (entry != null)
 			return entry.value();
@@ -164,22 +162,20 @@ public class ClientDataCache
 	private static void request(
 			ResourceLocation dimension,
 			BlockPos pos,
-			Class<?> targetClass,
-			String fieldName
+			ServerField field
 	)
 	{
 		var data = new RequestDataPayload(
 				dimension,
 				pos,
-				targetClass.getName(),
-				fieldName
+				field
 		);
 
 		PacketDistributor.sendToServer(data);
 
 		var entry = new CacheEntry();
 
-		setIfAbsent(dimension, pos, fieldName, entry);
+		setIfAbsent(dimension, pos, field, entry);
 	}
 
 	/**
@@ -197,11 +193,11 @@ public class ClientDataCache
 	{
 		var dimension = payload.dimension();
 		var pos = payload.pos();
-		var fieldName = payload.fieldName();
+		var field = payload.field();
 		var value = payload.value();
 
 		var entry = new CacheEntry(value);
 
-		set(dimension, pos, fieldName, entry);
+		set(dimension, pos, field, entry);
 	}
 }
