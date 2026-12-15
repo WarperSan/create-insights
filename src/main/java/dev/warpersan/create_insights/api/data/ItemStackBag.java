@@ -27,9 +27,20 @@ public final class ItemStackBag
 		if (stack.isEmpty())
 			return;
 
+		var item = stack.getItem();
+
+		for (var itemStack : this.stacks)
+		{
+			if (itemStack.getItem() != item)
+				continue;
+
+			itemStack.grow(stack.getCount());
+			return;
+		}
+
 		var copy = stack.copy();
 
-		stacks.add(copy);
+		this.stacks.add(copy);
 	}
 
 	/**
