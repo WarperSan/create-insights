@@ -3,6 +3,7 @@ package dev.warpersan.create_insights.tooltips.providers.insights;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlockEntity;
 import dev.warpersan.create_insights.api.WorldContext;
+import dev.warpersan.create_insights.network.ServerField;
 import dev.warpersan.create_insights.network.cache.ClientDataCache;
 import dev.warpersan.create_insights.tooltips.builders.InsightsBuilder;
 import dev.warpersan.create_insights.tooltips.builders.TimeBuilder;
@@ -31,8 +32,7 @@ public class BlazeBurnerTooltipProvider extends InsightsTooltipProvider
 
 		var remainingBurnTime = ClientDataCache.getOrRequest(
 				blazeBurner,
-				BlazeBurnerBlockEntity.class,
-				"remainingBurnTime"
+				ServerField.BLAZE_BURNER_REMAINING_BURN_TIME
 		);
 
 		if (remainingBurnTime == null)
