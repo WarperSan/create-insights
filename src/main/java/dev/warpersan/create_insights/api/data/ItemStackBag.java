@@ -46,6 +46,14 @@ public final class ItemStackBag
 	}
 
 	/**
+	 * Checks if no item was added
+	 */
+	public boolean isEmpty()
+	{
+		return stacks.isEmpty();
+	}
+
+	/**
 	 * Gets an iterator over the stacks
 	 */
 	public List<ItemStack> items()

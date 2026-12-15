@@ -33,6 +33,9 @@ public class DepotTooltipProvider extends InsightsTooltipProvider
 
 		bag.addAll(behavior.itemHandler);
 
+		if (bag.isEmpty())
+			return;
+
 		new InsightsBuilder()
 				.translate("tooltip.depot.contents")
 				.addTo(tooltip);
