@@ -8,7 +8,7 @@
 
 # Changed
 
-- Reworked the network protocol to increase server security
+- Reworked the network protocol to increase server security. More information [here](https://github.com/WarperSan/create-insights/blob/main/docs/artifacts/network-protocol-v2.md)
 - Depots no longer display their content if no item is held
 - Depots now display their content by item type
 
