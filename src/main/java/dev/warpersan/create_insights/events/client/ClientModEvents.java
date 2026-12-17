@@ -69,6 +69,7 @@ public final class ClientModEvents
 		TooltipCollector.addProvider(BrassTunnelTooltipProvider.class);
 		TooltipCollector.addProvider(MechanicalArmTooltipProvider.class);
 		TooltipCollector.addProvider(StockTickerTooltipProvider.class);
+		TooltipCollector.addProvider(StockLinkTooltipProvider.class);
 	}
 }
 
