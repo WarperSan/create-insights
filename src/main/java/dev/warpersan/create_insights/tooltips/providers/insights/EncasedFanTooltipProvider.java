@@ -13,7 +13,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 
 /**
- * Provider responsible to display how far the fans push
+ * Provider responsible to add tooltips to {@link EncasedFanBlockEntity}
  */
 public class EncasedFanTooltipProvider extends InsightsTooltipProvider
 {

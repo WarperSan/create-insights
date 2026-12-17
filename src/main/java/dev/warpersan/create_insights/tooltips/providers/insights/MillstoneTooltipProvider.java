@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 import java.util.List;
 
 /**
- * Provider responsible to display the progress of the given millstone
+ * Provider responsible to add tooltips to {@link MillstoneBlockEntity}
  */
 public class MillstoneTooltipProvider extends InsightsTooltipProvider
 {

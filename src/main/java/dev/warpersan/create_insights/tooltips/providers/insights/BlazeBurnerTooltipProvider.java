@@ -15,7 +15,7 @@ import net.minecraft.network.chat.MutableComponent;
 import java.util.List;
 
 /**
- * Provider responsible to display the heat remaining of the given blaze burner
+ * Provider responsible to add tooltips to {@link BlazeBurnerBlockEntity}
  */
 public class BlazeBurnerTooltipProvider extends InsightsTooltipProvider
 {

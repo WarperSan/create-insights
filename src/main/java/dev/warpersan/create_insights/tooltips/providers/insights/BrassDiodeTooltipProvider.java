@@ -11,7 +11,7 @@ import javax.annotation.Nullable;
 import java.util.List;
 
 /**
- * Provider responsible to offer methods for brass diode block entities
+ * Provider responsible to add tooltips to {@link BrassDiodeBlockEntity}
  */
 public abstract class BrassDiodeTooltipProvider extends InsightsTooltipProvider
 {

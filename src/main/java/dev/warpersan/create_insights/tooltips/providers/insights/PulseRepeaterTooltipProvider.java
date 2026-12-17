@@ -11,7 +11,7 @@ import net.minecraft.network.chat.Component;
 import java.util.List;
 
 /**
- * Provider responsible to display the time until the next pules for pulse repeaters
+ * Provider responsible to add tooltips to {@link PulseRepeaterBlockEntity}
  */
 public class PulseRepeaterTooltipProvider extends BrassDiodeTooltipProvider
 {

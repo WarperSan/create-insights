@@ -12,7 +12,7 @@ import net.minecraft.world.level.block.DiodeBlock;
 import java.util.List;
 
 /**
- * Provider responsible to display the time until the next pules for pulse timers
+ * Provider responsible to add tooltips to {@link PulseTimerBlockEntity}
  */
 public class PulseTimerTooltipProvider extends BrassDiodeTooltipProvider
 {

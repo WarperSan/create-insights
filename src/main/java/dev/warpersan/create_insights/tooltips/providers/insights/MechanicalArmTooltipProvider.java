@@ -12,7 +12,7 @@ import net.minecraft.network.chat.Component;
 import java.util.List;
 
 /**
- * Provider responsible to display the distribution method on the given mechanical arms
+ * Provider responsible to add tooltips to {@link ArmBlockEntity}
  */
 public class MechanicalArmTooltipProvider extends InsightsTooltipProvider
 {

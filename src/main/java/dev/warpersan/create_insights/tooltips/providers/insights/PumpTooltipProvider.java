@@ -13,7 +13,7 @@ import net.minecraft.network.chat.Component;
 import java.util.List;
 
 /**
- * Provider responsible to display the maximum transfer rate for pumps
+ * Provider responsible to add tooltips to {@link PumpBlockEntity}
  */
 public class PumpTooltipProvider extends InsightsTooltipProvider
 {

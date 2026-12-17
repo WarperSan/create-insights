@@ -13,7 +13,7 @@ import net.minecraft.world.item.ItemStack;
 import java.util.List;
 
 /**
- * Provider responsible to display the durability of the given deployer
+ * Provider responsible to add tooltips to {@link DeployerBlockEntity}
  */
 public class DeployerTooltipProvider extends InsightsTooltipProvider
 {

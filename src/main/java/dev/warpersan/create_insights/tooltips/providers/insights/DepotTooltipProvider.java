@@ -12,7 +12,7 @@ import net.minecraft.network.chat.Component;
 import java.util.List;
 
 /**
- * Provider responsible to display the items on the given depots
+ * Provider responsible to add tooltips to {@link DepotBlockEntity}
  */
 public class DepotTooltipProvider extends InsightsTooltipProvider
 {

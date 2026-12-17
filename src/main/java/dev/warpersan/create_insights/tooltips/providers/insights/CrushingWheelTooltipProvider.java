@@ -18,7 +18,7 @@ import javax.annotation.Nullable;
 import java.util.List;
 
 /**
- * Provider responsible to display the progress of the given crushing wheel
+ * Provider responsible to add tooltips to {@link CrushingWheelBlockEntity}
  */
 public class CrushingWheelTooltipProvider extends InsightsTooltipProvider
 {

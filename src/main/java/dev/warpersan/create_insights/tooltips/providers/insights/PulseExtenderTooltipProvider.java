@@ -11,7 +11,7 @@ import net.minecraft.network.chat.Component;
 import java.util.List;
 
 /**
- * Provider responsible to display the time until the end of the pulse for pulse extenders
+ * Provider responsible to add tooltips to {@link PulseExtenderBlockEntity}
  */
 public class PulseExtenderTooltipProvider extends BrassDiodeTooltipProvider
 {
