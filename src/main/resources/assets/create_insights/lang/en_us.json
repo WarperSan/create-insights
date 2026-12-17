@@ -39,5 +39,7 @@
 	"create_insights.tooltip.tunnel.settings": "Settings:",
 	"create_insights.tooltip.tunnel.mode": "Mode:",
 	"create_insights.tooltip.arm.settings": "Settings:",
-	"create_insights.tooltip.arm.mode": "Mode:"
+	"create_insights.tooltip.arm.mode": "Mode:",
+	"create_insights.tooltip.ticker.settings": "Logistics Settings:",
+	"create_insights.tooltip.ticker.network": "Network:"
 }
