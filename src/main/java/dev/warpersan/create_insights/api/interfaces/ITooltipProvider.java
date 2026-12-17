@@ -1,6 +1,6 @@
 package dev.warpersan.create_insights.api.interfaces;
 
-import dev.warpersan.create_insights.api.WorldContext;
+import dev.warpersan.create_insights.api.data.WorldContext;
 import net.minecraft.network.chat.Component;
 
 import java.util.List;

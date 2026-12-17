@@ -3,7 +3,7 @@ package dev.warpersan.create_insights.overlays.goggles;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.foundation.blockEntity.behaviour.ValueBox;
 import dev.warpersan.create_insights.api.TooltipCollector;
-import dev.warpersan.create_insights.api.WorldContext;
+import dev.warpersan.create_insights.api.data.WorldContext;
 import net.createmod.catnip.outliner.Outliner;
 import net.createmod.catnip.outliner.Outliner.OutlineEntry;
 import net.minecraft.client.DeltaTracker;

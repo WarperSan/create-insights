@@ -1,6 +1,6 @@
 package dev.warpersan.create_insights.tooltips.providers;
 
-import dev.warpersan.create_insights.api.WorldContext;
+import dev.warpersan.create_insights.api.data.WorldContext;
 import dev.warpersan.create_insights.api.interfaces.ITooltipProvider;
 import net.createmod.catnip.lang.LangBuilder;
 import net.minecraft.network.chat.CommonComponents;

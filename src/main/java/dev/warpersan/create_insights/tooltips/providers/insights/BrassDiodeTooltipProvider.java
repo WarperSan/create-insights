@@ -1,7 +1,7 @@
 package dev.warpersan.create_insights.tooltips.providers.insights;
 
 import com.simibubi.create.content.redstone.diodes.BrassDiodeBlockEntity;
-import dev.warpersan.create_insights.api.WorldContext;
+import dev.warpersan.create_insights.api.data.WorldContext;
 import dev.warpersan.create_insights.network.ServerField;
 import dev.warpersan.create_insights.network.cache.ClientDataCache;
 import dev.warpersan.create_insights.tooltips.providers.InsightsTooltipProvider;

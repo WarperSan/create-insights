@@ -1,4 +1,4 @@
-package dev.warpersan.create_insights.api;
+package dev.warpersan.create_insights.api.data;
 
 import com.simibubi.create.content.equipment.goggles.GogglesItem;
 import net.minecraft.core.BlockPos;
