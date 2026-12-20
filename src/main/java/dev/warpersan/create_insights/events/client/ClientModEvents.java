@@ -2,6 +2,7 @@ package dev.warpersan.create_insights.events.client;
 
 import dev.warpersan.create_insights.CreateInsights;
 import dev.warpersan.create_insights.api.TooltipCollector;
+import dev.warpersan.create_insights.datagen.CreateInsightsLanguageProvider;
 import dev.warpersan.create_insights.overlays.goggles.GoggleOverlayRenderer;
 import dev.warpersan.create_insights.tooltips.providers.create.DisplayAssemblyExceptionsTooltipProvider;
 import dev.warpersan.create_insights.tooltips.providers.create.HaveGoggleInformationTooltipProvider;
@@ -15,6 +16,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.neoforged.neoforge.data.event.GatherDataEvent;
 
 /**
  * Events ran on the client side related to the modding framework
@@ -29,6 +31,18 @@ public final class ClientModEvents
 				VanillaGuiLayers.HOTBAR,
 				ResourceLocation.fromNamespaceAndPath(CreateInsights.MOD_ID, "goggle_info"),
 				GoggleOverlayRenderer.OVERLAY
+		);
+	}
+
+	@SubscribeEvent
+	private static void gatherData(GatherDataEvent event)
+	{
+		var generator = event.getGenerator();
+		var output = generator.getPackOutput();
+
+		generator.addProvider(
+				event.includeDev(),
+				new CreateInsightsLanguageProvider(output)
 		);
 	}
 
@@ -54,6 +68,9 @@ public final class ClientModEvents
 		TooltipCollector.addProvider(PumpTooltipProvider.class);
 		TooltipCollector.addProvider(BrassTunnelTooltipProvider.class);
 		TooltipCollector.addProvider(MechanicalArmTooltipProvider.class);
+		TooltipCollector.addProvider(StockTickerTooltipProvider.class);
+		TooltipCollector.addProvider(StockLinkTooltipProvider.class);
+		TooltipCollector.addProvider(FactoryGaugeTooltipProvider.class);
 	}
 }
 
