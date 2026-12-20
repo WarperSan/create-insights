@@ -602,6 +602,9 @@ public final class CreateInsightsLanguageProvider extends LanguageProvider
 		addOwn("tooltip.link.settings", "Logistics Settings:");
 		addOwn("tooltip.link.network", "Network:");
 
+		addOwn("tooltip.gauge.settings", "Logistics Settings:");
+		addOwn("tooltip.gauge.network", "Network:");
+
 		for (int i = 0; i < ADJECTIVES.length; i++)
 		{
 			var adjective = ADJECTIVES[i];
