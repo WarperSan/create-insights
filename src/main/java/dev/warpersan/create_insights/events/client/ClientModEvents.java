@@ -70,6 +70,7 @@ public final class ClientModEvents
 		TooltipCollector.addProvider(MechanicalArmTooltipProvider.class);
 		TooltipCollector.addProvider(StockTickerTooltipProvider.class);
 		TooltipCollector.addProvider(StockLinkTooltipProvider.class);
+		TooltipCollector.addProvider(FactoryGaugeTooltipProvider.class);
 	}
 }
 
