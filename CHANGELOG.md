@@ -12,6 +12,15 @@
 - Depots no longer display their content if no item is held
 - Depots now display their content by item type
 
+# Added
+
+- Added tooltip for `Stock Link` displaying the network's name
+- Added tooltip for `Stock Ticker` displaying the network's name
+- Added tooltip for `Factory Gauge` displaying the network's name
+
+> [!WARNING]
+> Due to the limited word bank, it is likely that two different networks will have the same name. On a small scale (<= 25), it is unlikely. However, an higher concentration of networks will likely result in this.
+
 </details>
 
 <details>
