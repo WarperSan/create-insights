@@ -28,7 +28,7 @@ public class PistonExtensionPoleTooltipProvider implements ITooltipProvider
 			return List.of();
 
 		var level = context.level();
-		var pos = context.pos();
+		var pos = context.hit().getBlockPos();
 		var state = level.getBlockState(pos);
 
 		if (!AllBlocks.PISTON_EXTENSION_POLE.has(state))

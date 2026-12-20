@@ -53,9 +53,7 @@ public class GoggleOverlayRenderer implements LayeredDraw.Layer
 		if (world == null || player == null)
 			return;
 
-		var pos = result.getBlockPos();
-
-		var context = new WorldContext(world, player, pos);
+		var context = new WorldContext(world, player, result);
 		var tooltip = TooltipCollector.collect(context);
 
 		if (tooltip.isEmpty())

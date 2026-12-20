@@ -1,21 +1,31 @@
 package dev.warpersan.create_insights.api.data;
 
 import com.simibubi.create.content.equipment.goggles.GogglesItem;
-import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.BlockHitResult;
 
 import javax.annotation.Nullable;
 
 /**
  * Class holding information related to the world requesting the tooltip
  */
-public record WorldContext(Level level, Player player, BlockPos pos)
+public final class WorldContext
 {
+	private final Level level;
+	private final Player player;
+	private final BlockHitResult blockHit;
+
+	public WorldContext(Level level, Player player, BlockHitResult blockHit)
+	{
+		this.level = level;
+		this.player = player;
+		this.blockHit = blockHit;
+	}
+
 	/**
 	 * Gets the level
 	 */
-	@Override
 	public Level level()
 	{
 		return level;
@@ -24,19 +34,17 @@ public record WorldContext(Level level, Player player, BlockPos pos)
 	/**
 	 * Gets the player
 	 */
-	@Override
 	public Player player()
 	{
 		return player;
 	}
 
 	/**
-	 * Gets the position
+	 * Gets the block hit
 	 */
-	@Override
-	public BlockPos pos()
+	public BlockHitResult hit()
 	{
-		return pos;
+		return blockHit;
 	}
 
 	/**
@@ -54,6 +62,7 @@ public record WorldContext(Level level, Player player, BlockPos pos)
 	@Nullable
 	public <T> T getBlockEntity(Class<T> clazz)
 	{
+		var pos = hit().getBlockPos();
 		var blockEntity = level.getBlockEntity(pos);
 
 		if (blockEntity == null)
