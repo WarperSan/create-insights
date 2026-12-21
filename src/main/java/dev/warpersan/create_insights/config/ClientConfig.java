@@ -15,7 +15,7 @@ import java.util.Map;
 import java.util.function.BooleanSupplier;
 
 /**
- * Client configuration for Create: Insights
+ * Configuration on the client-side
  */
 public final class ClientConfig
 {
