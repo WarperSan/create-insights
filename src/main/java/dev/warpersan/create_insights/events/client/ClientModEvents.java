@@ -39,10 +39,11 @@ public final class ClientModEvents
 	{
 		var generator = event.getGenerator();
 		var output = generator.getPackOutput();
+		var existingFileHelper = event.getExistingFileHelper();
 
 		generator.addProvider(
 				event.includeDev(),
-				new CreateInsightsLanguageProvider(output)
+				new CreateInsightsLanguageProvider(output, existingFileHelper)
 		);
 	}
 
