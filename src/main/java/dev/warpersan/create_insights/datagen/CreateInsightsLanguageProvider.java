@@ -134,7 +134,7 @@ public final class CreateInsightsLanguageProvider extends LanguageProvider
 			var adjective = adjectives.get(i);
 
 			if (!adjective.isEmpty())
-				adjective = adjective.substring(0, 1).toUpperCase() + adjective.substring(1);
+				adjective = adjective.substring(0, 1).toUpperCase(Locale.ROOT) + adjective.substring(1);
 
 			addOwn("data.adjective." + i, adjective);
 		}
