@@ -17,6 +17,7 @@
 - Added tooltip for `Stock Link` displaying the network's name
 - Added tooltip for `Stock Ticker` displaying the network's name
 - Added tooltip for `Factory Gauge` displaying the network's name
+- Added client-side configuration to toggle each tooltip by provider
 
 > [!WARNING]
 > Due to the limited word bank, it is likely that two different networks will have the same name. More information [here](https://github.com/WarperSan/create-insights/blob/main/docs/artifacts/network-name-conflict.md)
