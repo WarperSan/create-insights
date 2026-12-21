@@ -19,7 +19,7 @@
 - Added tooltip for `Factory Gauge` displaying the network's name
 
 > [!WARNING]
-> Due to the limited word bank, it is likely that two different networks will have the same name. On a small scale (<= 25), it is unlikely. However, an higher concentration of networks will likely result in this.
+> Due to the limited word bank, it is likely that two different networks will have the same name. More information [here](https://github.com/WarperSan/create-insights/blob/main/docs/artifacts/network-name-conflict.md)
 
 </details>
 
