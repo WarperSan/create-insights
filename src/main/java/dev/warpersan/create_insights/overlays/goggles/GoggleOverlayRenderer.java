@@ -4,6 +4,7 @@ import com.simibubi.create.AllItems;
 import com.simibubi.create.foundation.blockEntity.behaviour.ValueBox;
 import dev.warpersan.create_insights.api.TooltipCollector;
 import dev.warpersan.create_insights.api.data.WorldContext;
+import dev.warpersan.create_insights.config.ClientConfig;
 import net.createmod.catnip.outliner.Outliner;
 import net.createmod.catnip.outliner.Outliner.OutlineEntry;
 import net.minecraft.client.DeltaTracker;
@@ -16,7 +17,6 @@ import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Map;
-
 
 /**
  * Class responsible to manage the overlay lifespan
@@ -91,6 +91,9 @@ public class GoggleOverlayRenderer implements LayeredDraw.Layer
 	 */
 	private static boolean isEnabled(Minecraft minecraft)
 	{
+		if (!ClientConfig.CONFIG.CUSTOM_OVERLAY_ENABLED.get())
+			return false;
+
 		if (minecraft.options.hideGui)
 			return false;
 

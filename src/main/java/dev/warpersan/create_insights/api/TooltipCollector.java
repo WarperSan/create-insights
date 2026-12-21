@@ -2,6 +2,7 @@ package dev.warpersan.create_insights.api;
 
 import dev.warpersan.create_insights.api.data.WorldContext;
 import dev.warpersan.create_insights.api.interfaces.ITooltipProvider;
+import dev.warpersan.create_insights.config.ClientConfig;
 import dev.warpersan.create_insights.helpers.reflection.ReflectionHelper;
 import net.minecraft.network.chat.Component;
 
@@ -63,6 +64,9 @@ public final class TooltipCollector
 
 		for (var provider : PROVIDERS)
 		{
+			if (!ClientConfig.CONFIG.isProviderEnabled(provider.getClass()))
+				continue;
+
 			if (HOOKED_PROVIDERS.containsKey(provider))
 			{
 				hookedProviders.add(provider);
