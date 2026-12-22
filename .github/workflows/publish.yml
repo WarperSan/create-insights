@@ -16,8 +16,9 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Validate Version
+        env:
+          TAG: ${{ github.ref_name }}
         run: |
-          TAG=${{ github.ref_name }}
           SET_VERSION="$(grep '^mod_version=' gradle.properties | cut -d'=' -f2)"
           EXPECTED_VERSION="${TAG#v}"
           
@@ -64,7 +65,7 @@ jobs:
       - name: Get Changelog
         id: changelog
         env:
-          VERSION: ${{ steps.version_name.outputs.name }}
+          VERSION: ${{ github.ref_name }}
           FILE: CHANGELOG.md
         run: |
           BODY=$(grep -Pzo "<details>\s*<summary>$VERSION</summary>\s*\K[\S\s]+?(?=\s*</details>)" "$FILE"  | tr -d '\0')
