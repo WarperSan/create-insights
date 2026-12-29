@@ -29,12 +29,17 @@ jobs:
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v5
+      
+      - name: Get Version
+        id: mod_version
+        run: echo "mod_version=$(./gradlew -q printVersion)" >> $GITHUB_OUTPUT
 
       - name: Validate Version
         env:
           TAG: ${{ github.ref_name }}
+          MOD_VERSION: ${{ steps.mod_version.outputs.mod_version }}
         run: |
-          SET_VERSION="$(./gradlew -q printVersion)"
+          SET_VERSION="$MOD_VERSION"
           EXPECTED_VERSION="${TAG#v}"
           
           if [[ "$SET_VERSION" == "$EXPECTED_VERSION" ]]; then
@@ -57,9 +62,11 @@ jobs:
 
       - name: Get Version Name
         id: version_name
+        env: 
+          VERSION: ${{ steps.mod_version.outputs.mod_version }}
         run: |
           MOD_NAME=$(grep '^mod_name=' gradle.properties | cut -d'=' -f2)
-          MOD_VERSION=$(grep '^mod_version=' gradle.properties | cut -d'=' -f2)
+          MOD_VERSION=$VERSION
           GAME_VERSION=$(grep '^minecraft_version=' gradle.properties | cut -d'=' -f2)
           
           echo "name=$MOD_NAME $MOD_VERSION for Minecraft $GAME_VERSION" >> $GITHUB_OUTPUT 
