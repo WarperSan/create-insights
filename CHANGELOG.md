@@ -1,6 +1,15 @@
 # Changelog
 
 <details>
+<summary>v1.1.1</summary>
+
+# Changed
+
+- Mod now properly packages translation files
+
+</details>
+
+<details>
 <summary>v1.1.0</summary>
 
 > [!IMPORTANT]
