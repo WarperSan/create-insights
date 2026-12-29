@@ -17,20 +17,6 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Validate Version
-        env:
-          TAG: ${{ github.ref_name }}
-        run: |
-          SET_VERSION="$(grep '^mod_version=' gradle.properties | cut -d'=' -f2)"
-          EXPECTED_VERSION="${TAG#v}"
-          
-          if [[ "$SET_VERSION" == "$EXPECTED_VERSION" ]]; then
-            echo "Inline version is correct."
-          else
-            echo "Version found ($SET_VERSION) is different than the tag version ($EXPECTED_VERSION)."
-            exit 1
-          fi
-
       - name: Get Java Version
         id: java_version
         run: echo "version=$(grep '^javaVersion=' gradle.properties | cut -d'=' -f2)" >> $GITHUB_OUTPUT
@@ -43,6 +29,20 @@ jobs:
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v5
+
+      - name: Validate Version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          SET_VERSION="$(./gradlew -q printVersion)"
+          EXPECTED_VERSION="${TAG#v}"
+          
+          if [[ "$SET_VERSION" == "$EXPECTED_VERSION" ]]; then
+            echo "Inline version is correct."
+          else
+            echo "Version found ($SET_VERSION) is different than the tag version ($EXPECTED_VERSION)."
+            exit 1
+          fi
 
       - name: Build with Gradle
         run: ./gradlew build
