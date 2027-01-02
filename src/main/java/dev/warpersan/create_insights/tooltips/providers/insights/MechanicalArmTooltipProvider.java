@@ -9,6 +9,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -24,6 +25,25 @@ public class MechanicalArmTooltipProvider extends InsightsTooltipProvider
 		if (arm == null)
 			return;
 
+		var subTooltip = new ArrayList<Component>();
+
+		addModeTooltip(arm, subTooltip);
+
+		if (subTooltip.isEmpty())
+			return;
+
+		// Add space after KineticBlockEntity
+		tooltip.add(CommonComponents.EMPTY);
+
+		new InsightsBuilder()
+				.translate("tooltip.arm.settings")
+				.addTo(tooltip);
+
+		tooltip.addAll(subTooltip);
+	}
+
+	private static void addModeTooltip(ArmBlockEntity arm, List<Component> tooltip)
+	{
 		var scrollValueBehaviour = arm.getBehaviour(ScrollOptionBehaviour.TYPE);
 
 		if (scrollValueBehaviour == null)
@@ -37,17 +57,10 @@ public class MechanicalArmTooltipProvider extends InsightsTooltipProvider
 		if (!(rawValue instanceof ArmBlockEntity.SelectionMode value))
 			return;
 
-		// Add space after KineticBlockEntity
-		tooltip.add(CommonComponents.EMPTY);
-
 		var modeComponent = new InsightsBuilder()
 				.translatable(value.getTranslationKey())
 				.style(ChatFormatting.GOLD)
 				.component();
-
-		new InsightsBuilder()
-				.translate("tooltip.arm.settings")
-				.addTo(tooltip);
 
 		new InsightsBuilder()
 				.translate("tooltip.arm.mode")
