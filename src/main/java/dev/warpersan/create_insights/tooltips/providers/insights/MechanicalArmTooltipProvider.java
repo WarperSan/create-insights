@@ -1,14 +1,17 @@
 package dev.warpersan.create_insights.tooltips.providers.insights;
 
 import com.simibubi.create.content.kinetics.mechanicalArm.ArmBlockEntity;
+import com.simibubi.create.content.kinetics.mechanicalArm.ArmInteractionPoint;
 import com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.ScrollOptionBehaviour;
 import dev.warpersan.create_insights.api.data.WorldContext;
+import dev.warpersan.create_insights.helpers.reflection.ReflectionHelper;
 import dev.warpersan.create_insights.tooltips.builders.InsightsBuilder;
 import dev.warpersan.create_insights.tooltips.providers.InsightsTooltipProvider;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -24,6 +27,26 @@ public class MechanicalArmTooltipProvider extends InsightsTooltipProvider
 		if (arm == null)
 			return;
 
+		var subTooltip = new ArrayList<Component>();
+
+		addModeTooltip(arm, subTooltip);
+		addTargetsTooltip(arm, subTooltip);
+
+		if (subTooltip.isEmpty())
+			return;
+
+		// Add space after KineticBlockEntity
+		tooltip.add(CommonComponents.EMPTY);
+
+		new InsightsBuilder()
+				.translate("tooltip.arm.settings")
+				.addTo(tooltip);
+
+		tooltip.addAll(subTooltip);
+	}
+
+	private static void addModeTooltip(ArmBlockEntity arm, List<Component> tooltip)
+	{
 		var scrollValueBehaviour = arm.getBehaviour(ScrollOptionBehaviour.TYPE);
 
 		if (scrollValueBehaviour == null)
@@ -37,17 +60,10 @@ public class MechanicalArmTooltipProvider extends InsightsTooltipProvider
 		if (!(rawValue instanceof ArmBlockEntity.SelectionMode value))
 			return;
 
-		// Add space after KineticBlockEntity
-		tooltip.add(CommonComponents.EMPTY);
-
 		var modeComponent = new InsightsBuilder()
 				.translatable(value.getTranslationKey())
 				.style(ChatFormatting.GOLD)
 				.component();
-
-		new InsightsBuilder()
-				.translate("tooltip.arm.settings")
-				.addTo(tooltip);
 
 		new InsightsBuilder()
 				.translate("tooltip.arm.mode")
@@ -55,5 +71,57 @@ public class MechanicalArmTooltipProvider extends InsightsTooltipProvider
 				.add(modeComponent)
 				.style(ChatFormatting.GRAY)
 				.addTo(tooltip);
+	}
+
+	private static void addTargetsTooltip(ArmBlockEntity arm, List<Component> tooltip)
+	{
+		//noinspection unchecked
+		var inputs = ReflectionHelper.getValue(
+				arm,
+				ArmBlockEntity.class,
+				"inputs",
+				(Class<List<ArmInteractionPoint>>) (Class<?>) List.class
+		);
+
+		//noinspection unchecked
+		var outputs = ReflectionHelper.getValue(
+				arm,
+				ArmBlockEntity.class,
+				"outputs",
+				(Class<List<ArmInteractionPoint>>) (Class<?>) List.class
+		);
+		
+		if (inputs == null || outputs == null)
+			return;
+		
+		if (!inputs.isEmpty())
+		{
+			var countComponent = new InsightsBuilder()
+					.text(inputs.size())
+					.color(ArmInteractionPoint.Mode.TAKE.getColor())
+					.component();
+
+			new InsightsBuilder()
+					.translate("tooltip.arm.inputs")
+					.space()
+					.add(countComponent)
+					.style(ChatFormatting.GRAY)
+					.addTo(tooltip);
+		}
+		
+		if (!outputs.isEmpty())
+		{
+			var countComponent = new InsightsBuilder()
+					.text(outputs.size())
+					.color(ArmInteractionPoint.Mode.DEPOSIT.getColor())
+					.component();
+
+			new InsightsBuilder()
+					.translate("tooltip.arm.outputs")
+					.space()
+					.add(countComponent)
+					.style(ChatFormatting.GRAY)
+					.addTo(tooltip);
+		}
 	}
 }

@@ -115,6 +115,8 @@ public final class CreateInsightsLanguageProvider extends LanguageProvider
 
 		addOwn("tooltip.arm.settings", "Settings:");
 		addOwn("tooltip.arm.mode", "Mode:");
+		addOwn("tooltip.arm.inputs", "Inputs:");
+		addOwn("tooltip.arm.outputs", "Outputs:");
 
 		addOwn("tooltip.ticker.settings", "Logistics Settings:");
 		addOwn("tooltip.ticker.network", "Network:");

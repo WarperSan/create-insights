@@ -1,6 +1,15 @@
 # Changelog
 
 <details>
+<summary>v1.1.2</summary>
+
+# Added
+
+- Added tooltip for `Mechanical Arm` showing the number of inputs and outputs
+
+</details>
+
+<details>
 <summary>v1.1.1</summary>
 
 # Changed
