@@ -64,7 +64,54 @@ public final class CreateInsightsLanguageProvider extends LanguageProvider
 	protected void addTranslations()
 	{
 		addConfigTranslations();
+		addTooltipTranslations();
+		addDataTranslations();
+	}
+	
+	private void addConfigTranslations()
+	{
+		addOwn("configuration.title", "Create: Insights Config");
+		addOwn("configuration.section.create.insights.client.toml", "Create: Insights Client Config");
+		addOwn("configuration.section.create.insights.client.toml.title", "Create: Insights Client Config");
 
+		addOwn("configuration.overlay", "Overlay");
+		addOwn("configuration.overlay.tooltip", "Overlay settings.");
+		
+		addOwn("configuration.enableCustom", "Enable Custom Overlay");
+
+		addOwn("configuration.providers", "Tooltip Providers");
+		addOwn("configuration.providers.tooltip", "Toggle individual tooltip providers.");
+		
+		addOwn("configuration.create", "Create");
+		addOwn("configuration.create.tooltip", "Providers added by 'Create'.");
+
+		addOwn("configuration.have_goggle_information", "Standard Goggles");
+		addOwn("configuration.have_hovering_information", "Standard Hover");
+		addOwn("configuration.display_assembly_exceptions", "Assembly Exceptions");
+		addOwn("configuration.piston_extension_pole", "Piston Extension Pole");
+
+		addOwn("configuration.create_insights", "Create: Insights");
+		addOwn("configuration.create_insights.tooltip", "Providers added by 'Create: Insights'.");
+
+		addOwn("configuration.blaze_burner", "Blaze Burner");
+		addOwn("configuration.brass_tunnel", "Brass Tunnel");
+		addOwn("configuration.crushing_wheel", "Crushing Wheel");
+		addOwn("configuration.deployer", "Deployer");
+		addOwn("configuration.depot", "Depot");
+		addOwn("configuration.encased_fan", "Encased Fan");
+		addOwn("configuration.factory_gauge", "Factory Gauge");
+		addOwn("configuration.mechanical_arm", "Mechanical Arm");
+		addOwn("configuration.mechanical_pump", "Mechanical Pump");
+		addOwn("configuration.millstone", "Millstone");
+		addOwn("configuration.pulse_extender", "Pulse Extender");
+		addOwn("configuration.pulse_repeater", "Pulse Repeater");
+		addOwn("configuration.pulse_timer", "Pulse Timer");
+		addOwn("configuration.stock_link", "Stock Link");
+		addOwn("configuration.stock_ticker", "Stock Ticker");
+	}
+	
+	private void addTooltipTranslations()
+	{
 		addOwn("tooltip.generic.unit.ticks", "t");
 		addOwn("tooltip.generic.unit.seconds", "s");
 		addOwn("tooltip.generic.unit.minutes", "m");
@@ -126,7 +173,10 @@ public final class CreateInsightsLanguageProvider extends LanguageProvider
 
 		addOwn("tooltip.gauge.settings", "Logistics Settings:");
 		addOwn("tooltip.gauge.network", "Network:");
-
+	}
+	
+	private void addDataTranslations()
+	{
 		var adjectives = getTextLines("adjectives.txt");
 
 		for (int i = 0; i < adjectives.size(); i++)
@@ -150,47 +200,5 @@ public final class CreateInsightsLanguageProvider extends LanguageProvider
 
 			addOwn("data.noun." + i, noun);
 		}
-	}
-	
-	private void addConfigTranslations()
-	{
-		addOwn("configuration.title", "Create: Insights Config");
-		addOwn("configuration.section.create.insights.client.toml", "Create: Insights Client Config");
-		addOwn("configuration.section.create.insights.client.toml.title", "Create: Insights Client Config");
-
-		addOwn("configuration.overlay", "Overlay");
-		addOwn("configuration.overlay.tooltip", "Overlay settings.");
-		
-		addOwn("configuration.enableCustom", "Enable Custom Overlay");
-
-		addOwn("configuration.providers", "Tooltip Providers");
-		addOwn("configuration.providers.tooltip", "Toggle individual tooltip providers.");
-		
-		addOwn("configuration.create", "Create");
-		addOwn("configuration.create.tooltip", "Providers added by 'Create'.");
-
-		addOwn("configuration.have_goggle_information", "Standard Goggles");
-		addOwn("configuration.have_hovering_information", "Standard Hover");
-		addOwn("configuration.display_assembly_exceptions", "Assembly Exceptions");
-		addOwn("configuration.piston_extension_pole", "Piston Extension Pole");
-
-		addOwn("configuration.create_insights", "Create: Insights");
-		addOwn("configuration.create_insights.tooltip", "Providers added by 'Create: Insights'.");
-
-		addOwn("configuration.blaze_burner", "Blaze Burner");
-		addOwn("configuration.brass_tunnel", "Brass Tunnel");
-		addOwn("configuration.crushing_wheel", "Crushing Wheel");
-		addOwn("configuration.deployer", "Deployer");
-		addOwn("configuration.depot", "Depot");
-		addOwn("configuration.encased_fan", "Encased Fan");
-		addOwn("configuration.factory_gauge", "Factory Gauge");
-		addOwn("configuration.mechanical_arm", "Mechanical Arm");
-		addOwn("configuration.mechanical_pump", "Mechanical Pump");
-		addOwn("configuration.millstone", "Millstone");
-		addOwn("configuration.pulse_extender", "Pulse Extender");
-		addOwn("configuration.pulse_repeater", "Pulse Repeater");
-		addOwn("configuration.pulse_timer", "Pulse Timer");
-		addOwn("configuration.stock_link", "Stock Link");
-		addOwn("configuration.stock_ticker", "Stock Ticker");
 	}
 }
