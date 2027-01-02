@@ -135,6 +135,16 @@ public final class InsightsBuilder
 	}
 
 	/**
+	 * Sets the color of the component
+	 */
+	@NotNull
+	public InsightsBuilder color(int color)
+	{
+		builder.color(color);
+		return this;
+	}
+
+	/**
 	 * Appends a component
 	 */
 	@NotNull

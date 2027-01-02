@@ -1,8 +1,10 @@
 package dev.warpersan.create_insights.tooltips.providers.insights;
 
 import com.simibubi.create.content.kinetics.mechanicalArm.ArmBlockEntity;
+import com.simibubi.create.content.kinetics.mechanicalArm.ArmInteractionPoint;
 import com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.ScrollOptionBehaviour;
 import dev.warpersan.create_insights.api.data.WorldContext;
+import dev.warpersan.create_insights.helpers.reflection.ReflectionHelper;
 import dev.warpersan.create_insights.tooltips.builders.InsightsBuilder;
 import dev.warpersan.create_insights.tooltips.providers.InsightsTooltipProvider;
 import net.minecraft.ChatFormatting;
@@ -28,6 +30,7 @@ public class MechanicalArmTooltipProvider extends InsightsTooltipProvider
 		var subTooltip = new ArrayList<Component>();
 
 		addModeTooltip(arm, subTooltip);
+		addTargetsTooltip(arm, subTooltip);
 
 		if (subTooltip.isEmpty())
 			return;
@@ -68,5 +71,57 @@ public class MechanicalArmTooltipProvider extends InsightsTooltipProvider
 				.add(modeComponent)
 				.style(ChatFormatting.GRAY)
 				.addTo(tooltip);
+	}
+
+	private static void addTargetsTooltip(ArmBlockEntity arm, List<Component> tooltip)
+	{
+		//noinspection unchecked
+		var inputs = ReflectionHelper.getValue(
+				arm,
+				ArmBlockEntity.class,
+				"inputs",
+				(Class<List<ArmInteractionPoint>>) (Class<?>) List.class
+		);
+
+		//noinspection unchecked
+		var outputs = ReflectionHelper.getValue(
+				arm,
+				ArmBlockEntity.class,
+				"outputs",
+				(Class<List<ArmInteractionPoint>>) (Class<?>) List.class
+		);
+		
+		if (inputs == null || outputs == null)
+			return;
+		
+		if (!inputs.isEmpty())
+		{
+			var countComponent = new InsightsBuilder()
+					.text(inputs.size())
+					.color(ArmInteractionPoint.Mode.TAKE.getColor())
+					.component();
+
+			new InsightsBuilder()
+					.translate("tooltip.arm.inputs")
+					.space()
+					.add(countComponent)
+					.style(ChatFormatting.GRAY)
+					.addTo(tooltip);
+		}
+		
+		if (!outputs.isEmpty())
+		{
+			var countComponent = new InsightsBuilder()
+					.text(outputs.size())
+					.color(ArmInteractionPoint.Mode.DEPOSIT.getColor())
+					.component();
+
+			new InsightsBuilder()
+					.translate("tooltip.arm.outputs")
+					.space()
+					.add(countComponent)
+					.style(ChatFormatting.GRAY)
+					.addTo(tooltip);
+		}
 	}
 }
